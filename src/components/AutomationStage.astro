@@ -48,30 +48,30 @@ const progressId = id + "-progress";
       <div class="automation-stage__input" data-stage-input aria-label="Fictional input details">
         <span class="automation-stage__input-label">SAMPLE INPUT</span>
         <dl>
-          <div><dt>Project</dt><dd data-stage-input-field data-input-reveal="1" data-revealed="true">Bathroom remodel</dd></div>
-          <div><dt>Size</dt><dd data-stage-input-field data-input-reveal="2" data-revealed="true">60 sq ft</dd></div>
+          <div><dt>Item</dt><dd data-stage-input-field data-input-reveal="1" data-revealed="true">Printed product labels</dd></div>
+          <div><dt>Quantity</dt><dd data-stage-input-field data-input-reveal="2" data-revealed="true">5,000 labels</dd></div>
           <div><dt>Contact</dt><dd data-stage-input-field data-input-reveal="3" data-revealed="true">Casey Sample</dd></div>
         </dl>
       </div>
       <div class="automation-stage__route-heading"><span>SCOPED AUTOMATION</span><span aria-hidden="true">01 &mdash; 03</span></div>
       <ol class="automation-stage__steps" data-stage-steps aria-label="Illustrative quote-request automation">
-        <li data-step-state="done"><span class="automation-stage__step-index" aria-hidden="true">01</span><span>Collect &amp; check<br />project details</span></li>
+        <li data-step-state="done"><span class="automation-stage__step-index" aria-hidden="true">01</span><span>Collect &amp; check<br />order details</span></li>
         <li data-step-state="done"><span class="automation-stage__step-index" aria-hidden="true">02</span><span>Prepare<br />the brief</span></li>
         <li data-step-state="done"><span class="automation-stage__step-index" aria-hidden="true">03</span><span>Notify<br />the reviewer</span></li>
       </ol>
 
-      <article class="automation-stage__artifact automation-stage__artifact--quote" data-stage-artifact aria-label="Fictional project brief">
-        <div class="automation-stage__artifact-chrome"><span>PROJECT MANIFEST / SAMPLE Q-014</span><span class="automation-stage__seal">FOR REVIEW</span></div>
+      <article class="automation-stage__artifact automation-stage__artifact--quote" data-stage-artifact aria-label="Fictional print order brief">
+        <div class="automation-stage__artifact-chrome"><span>ORDER REQUEST / SAMPLE Q-014</span><span class="automation-stage__seal">FOR REVIEW</span></div>
         <div class="automation-stage__artifact-title">
           <svg viewBox="0 0 30 34" fill="none" aria-hidden="true"><path d="M6 3h14l5 5v23H6z" stroke="currentColor" stroke-width="1.5" /><path d="M20 3v6h5M11 15h9M11 20h9M11 25h6" stroke="currentColor" stroke-width="1.5" /></svg>
           <h3 data-stage-output>Ready-to-review <br />quote brief</h3>
         </div>
         <dl class="automation-stage__brief-fields">
-          <div><dt>Project</dt><dd data-stage-cell data-stage-reveal="1" data-revealed="true">Bathroom remodel</dd></div>
-          <div><dt>Approx. size</dt><dd data-stage-cell data-stage-reveal="1" data-revealed="true">60 sq ft</dd></div>
-          <div><dt>Area</dt><dd data-stage-cell data-stage-reveal="2" data-revealed="true">Sample service area</dd></div>
+          <div><dt>Item</dt><dd data-stage-cell data-stage-reveal="1" data-revealed="true">Printed product labels</dd></div>
+          <div><dt>Quantity</dt><dd data-stage-cell data-stage-reveal="1" data-revealed="true">5,000 labels</dd></div>
+          <div><dt>Material</dt><dd data-stage-cell data-stage-reveal="2" data-revealed="true">Recycled paper</dd></div>
           <div><dt>Timing</dt><dd data-stage-cell data-stage-reveal="2" data-revealed="true">Next month</dd></div>
-          <div><dt>Budget</dt><dd data-stage-cell data-stage-reveal="3" data-revealed="true">Not decided</dd></div>
+          <div><dt>Artwork</dt><dd data-stage-cell data-stage-reveal="3" data-revealed="true">Awaiting proof</dd></div>
           <div><dt>Contact</dt><dd data-stage-cell data-stage-reveal="3" data-revealed="true">casey@example.com</dd></div>
         </dl>
         <p class="automation-stage__human-note" data-stage-limitation><span aria-hidden="true">&nearr;</span> A person prices and sends the quote.</p>
@@ -88,7 +88,7 @@ const progressId = id + "-progress";
       <div class="automation-stage__input" data-stage-input aria-label="Fictional input details">
         <span class="automation-stage__input-label">SAMPLE INPUT</span>
         <dl>
-          <div><dt>Need</dt><dd data-stage-input-field data-input-reveal="1" data-revealed="true">Routine maintenance</dd></div>
+          <div><dt>Need</dt><dd data-stage-input-field data-input-reveal="1" data-revealed="true">Repair visit</dd></div>
           <div><dt>Callback</dt><dd data-stage-input-field data-input-reveal="2" data-revealed="true">+1 202-555-0147</dd></div>
           <div><dt>Preference</dt><dd data-stage-input-field data-input-reveal="3" data-revealed="true">Morning, if available</dd></div>
         </dl>
@@ -111,7 +111,7 @@ const progressId = id + "-progress";
           <div><dt>Subject</dt><dd data-stage-cell data-stage-reveal="1" data-revealed="true">Callback requested &middot; Casey Sample</dd></div>
         </dl>
         <div class="automation-stage__callback">
-          <div><span>WHAT THEY NEED</span><strong data-stage-cell data-stage-reveal="2" data-revealed="true">Routine maintenance</strong></div>
+          <div><span>WHAT THEY NEED</span><strong data-stage-cell data-stage-reveal="2" data-revealed="true">Repair visit</strong></div>
           <div><span>CALLBACK DETAILS</span><strong data-stage-cell data-stage-reveal="3" data-revealed="true">+1 202-555-0147</strong><small data-stage-cell data-stage-reveal="3" data-revealed="true">Morning preferred, if available</small></div>
         </div>
         <p class="automation-stage__human-note" data-stage-limitation><span aria-hidden="true">&nearr;</span> No appointment made. Your team follows up.</p>
@@ -130,7 +130,7 @@ const progressId = id + "-progress";
         <dl>
           <div><dt>Name</dt><dd data-stage-input-field data-input-reveal="1" data-revealed="true">Casey Sample</dd></div>
           <div><dt>Email</dt><dd data-stage-input-field data-input-reveal="2" data-revealed="true">casey@example.com</dd></div>
-          <div><dt>Request</dt><dd data-stage-input-field data-input-reveal="3" data-revealed="true">Maintenance</dd></div>
+          <div><dt>Request</dt><dd data-stage-input-field data-input-reveal="3" data-revealed="true">Workshop registration</dd></div>
         </dl>
       </div>
       <div class="automation-stage__route-heading"><span>POSSIBLE CUSTOM WORKFLOW</span><span aria-hidden="true">01 &mdash; 03</span></div>
@@ -150,14 +150,14 @@ const progressId = id + "-progress";
           <span data-stage-cell data-stage-reveal="1" data-revealed="true">Contact name <b aria-hidden="true">&rarr;</b> <code>contact_name</code></span>
           <span data-stage-cell data-stage-reveal="3" data-revealed="true">Request type <b aria-hidden="true">&rarr;</b> <code>request_type</code></span>
         </div>
-        <pre class="automation-stage__record" aria-label="Sample mapped record"><span aria-hidden="true">{"{\n"}</span><span data-stage-cell data-stage-reveal="1" data-revealed="true">{'  "contact_name": "Casey Sample",\n'}</span><span data-stage-cell data-stage-reveal="2" data-revealed="true">{'  "email": "casey@example.com",\n'}</span><span data-stage-cell data-stage-reveal="3" data-revealed="true">{'  "request_type": "maintenance"\n'}</span><span aria-hidden="true">{"}"}</span></pre>
+        <pre class="automation-stage__record" aria-label="Sample mapped record"><span aria-hidden="true">{"{\n"}</span><span data-stage-cell data-stage-reveal="1" data-revealed="true">{'  "contact_name": "Casey Sample",\n'}</span><span data-stage-cell data-stage-reveal="2" data-revealed="true">{'  "email": "casey@example.com",\n'}</span><span data-stage-cell data-stage-reveal="3" data-revealed="true">{'  "request_type": "registration"\n'}</span><span aria-hidden="true">{"}"}</span></pre>
         <p class="automation-stage__human-note" data-stage-limitation><span aria-hidden="true">&nearr;</span> Assess APIs and authorized access first. Not a prebuilt integration.</p>
       </article>
     </div>
   </div>
 
   <figcaption class="automation-stage__caption">
-    <p id={resultId} class="automation-stage__status" role="status" aria-live="polite" aria-atomic="true" data-stage-result>Quote request: collect and check project details, prepare the brief, notify the reviewer. Ready-to-review quote brief. A person prices and sends the quote.</p>
+    <p id={resultId} class="automation-stage__status" role="status" aria-live="polite" aria-atomic="true" data-stage-result>Quote request: collect and check order details, prepare the brief, notify the reviewer. Ready-to-review quote brief. A person prices and sends the quote.</p>
     <p class="automation-stage__disclaimer">Fictional examples. No live connections. Scope and access are assessed.</p>
   </figcaption>
 </figure>
@@ -168,13 +168,13 @@ const progressId = id + "-progress";
   const examples = {
     quote: {
       label: "Quote request",
-      summary: "Quote request: collect and check project details, prepare the brief, notify the reviewer. Ready-to-review quote brief. A person prices and sends the quote.",
+      summary: "Quote request: collect and check order details, prepare the brief, notify the reviewer. Ready-to-review quote brief. A person prices and sends the quote.",
       actions: [
-        "Capturing project details",
-        "Captured: bathroom remodel · 60 sq ft",
+        "Capturing order details",
+        "Captured: print order · 5,000 labels",
         "Checking the request details",
         "Building the quote brief",
-        "Adding timing, budget & contact",
+        "Adding timing, artwork & contact",
         "Showing the reviewer handoff",
         "Sample ready · human pricing comes next",
       ],

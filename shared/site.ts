@@ -1,22 +1,26 @@
 export const consultancyFaqs = [
   {
     q: "What should we bring to the first conversation?",
-    a: "Pick one task someone has to repeat. Tell us who does it, what they copy or chase, and what a good result looks like. A description is enough to start.",
+    a: "Bring a task that takes too long, such as matching order details or preparing a client file. Tell us who does it, which tools they use and what a useful result would look like.",
   },
   {
     q: "What do we get from the paid assessment?",
-    a: "You get a map of the current workflow, a ranked list of opportunities, and a roadmap showing the assumptions behind likely costs and savings. You can use it to decide whether a pilot is worth funding.",
+    a: "You get a map of the workflows we review, ranked opportunities and a written roadmap. It explains likely costs and benefits, the assumptions behind them, who needs to review the work and how to measure the result.",
   },
   {
-    q: "Does the fix have to use AI?",
-    a: "Sometimes a form, a checklist or a connection between two existing tools solves the problem. Where AI can help, we agree what it can draft or suggest and what a person needs to check.",
+    q: "Can we buy the assessment and do the implementation ourselves?",
+    a: "Yes. The paid AI & Workflow Assessment stands on its own. You can act on the roadmap internally, work with another provider or ask CPL to quote an implementation project. Implementation has its own scope and fee.",
   },
   {
-    q: "Who runs the workflow after the pilot?",
-    a: "We train the people who use and own the workflow and hand over a guide. If you want ongoing help, we can agree monthly coverage for monitoring, fixes and improvements.",
+    q: "How do you decide where AI will help?",
+    a: "We look at the task, the quality of the information and what could go wrong. A form, checklist or connection between existing tools can be enough. When AI can help, the roadmap identifies what it could draft or suggest and what a person should check.",
   },
   {
-    q: "Do you work outside contracting and field service?",
-    a: "Yes. Field and office handoffs are an initial focus. We also work with other businesses where repeated tasks, missing information or disconnected systems slow a team down.",
+    q: "Which industries can use the assessment?",
+    a: "We assess business workflows across industries, including professional services, retail, manufacturing, construction, trades and field service. We start by learning how your team works and what a change would need to achieve.",
+  },
+  {
+    q: "What if we want CPL to build a workflow?",
+    a: "We can quote a fixed-scope pilot with an agreed measure of success, testing, training and handoff. Afterward, you can run it yourself or arrange optional monthly support with agreed limits.",
   },
 ];

@@ -136,3 +136,29 @@
   .consultancy-index a { min-height: 0; padding: 18px 4px; }
   .consultancy-index p { font-size: 15px; }
 }
+
+.assessment-overview .automation-process-list { padding-bottom: 30px; }
+.assessment-boundary { max-width: 82ch; margin-top: 22px; font-size: 16px; color: var(--home-muted); }
+.industry-examples h2 { max-width: 680px; }
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+  list-style: none;
+  margin: 32px 0;
+  padding: 0;
+}
+.industry-grid li { border-top: 1px solid #74b0b9; padding-top: 18px; }
+.industry-grid h3 { font-size: 23px; letter-spacing: -.02em; }
+.industry-grid p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: #dcf0ed; }
+.home-faq .automation-practical { margin-top: 0; }
+.home-faq h2 { margin: 8px 0; font-size: clamp(30px, 3.7vw, 46px); }
+@media (max-width: 900px) {
+  .industry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+}
+@media (max-width: 680px) {
+  .industry-grid { grid-template-columns: 1fr; gap: 20px; margin: 24px 0; }
+  .industry-grid li { padding-top: 14px; }
+  .industry-grid h3 { font-size: 21px; }
+  .industry-grid p { font-size: 15px; margin-top: 6px; }
+}

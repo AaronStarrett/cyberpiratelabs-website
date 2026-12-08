@@ -34,9 +34,9 @@ const artwork = Buffer.from(`<svg width="1200" height="630" viewBox="0 0 1200 63
 
   <text x="62" y="246" font-family="Arial,sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#052b4e">AI &amp;</text>
   <text x="62" y="323" font-family="Arial,sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#076b8f">AUTOMATION.</text>
-  <text x="66" y="395" font-family="Arial,sans-serif" font-size="31" font-weight="600" fill="#052b4e">Find the bottleneck.</text>
-  <text x="66" y="435" font-family="Arial,sans-serif" font-size="31" font-weight="600" fill="#052b4e">Build the fix. Train your team.</text>
-  <text x="67" y="488" font-family="Arial,sans-serif" font-size="20" fill="#375f6e">Start with one workflow.</text>
+  <text x="66" y="395" font-family="Arial,sans-serif" font-size="31" font-weight="600" fill="#052b4e">Know what to automate.</text>
+  <text x="66" y="435" font-family="Arial,sans-serif" font-size="31" font-weight="600" fill="#052b4e">Get a roadmap you can use.</text>
+  <text x="67" y="488" font-family="Arial,sans-serif" font-size="20" fill="#375f6e">Start with a paid AI &amp; Workflow Assessment.</text>
   <path d="M66 531H606" stroke="#aacdc2" stroke-width="1"/>
   <text x="67" y="569" font-family="Arial,sans-serif" font-size="20" fill="#052b4e">cyberpiratelabs.com</text>
 

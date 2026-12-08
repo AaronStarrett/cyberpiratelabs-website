@@ -85,8 +85,8 @@ function clientIp(request: Request): string | null {
 }
 
 export function savedMessage(record: InquiryRecord): string {
-  const received = "Thanks - your demo request has been received. Reference: " + record.publicReference + ".";
-  const appointment = " This is a demo request, not a confirmed appointment.";
+  const received = "Your inquiry has been received. Reference: " + record.publicReference + ".";
+  const appointment = " Any meeting or paid work will be agreed separately.";
   if (record.notifyStatus === "sent") return received + appointment;
   return received + " Our notification is delayed. You can also contact astarrett@cyberpiratelabs.com." + appointment;
 }

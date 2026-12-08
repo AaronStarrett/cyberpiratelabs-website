@@ -205,16 +205,16 @@ export const agentScenarios: AgentScenario[] = [
   },
   {
     id: "billing",
-    label: "Human billing handoff",
-    business: "Juniper Remodeling",
-    initials: "JR",
+    label: "Design studio billing inquiry",
+    business: "Sample Design Studio",
+    initials: "SD",
     setting: "Illustrative request outside agent scope",
     kind: "handoff",
-    approvedInformation: "Billing and account decisions must go to the fictional business team.",
+    approvedInformation: "At this fictional design studio, a billing coordinator reviews invoice questions and makes any account changes.",
     stories: {
       voice: [
-        message("agent", "Juniper Remodeling’s automated assistant. How can I help?"),
-        message("visitor", "I have a billing question about my September invoice.", [
+        message("agent", "This is the design studio’s automated assistant. How can I help?"),
+        message("visitor", "I have a billing question about the design revisions on my September invoice.", [
           field("service", "Request", "billing question"),
           field("details", "Question about", "September invoice"),
         ]),
@@ -226,7 +226,7 @@ export const agentScenarios: AgentScenario[] = [
         message("agent", billingFinish, [field("next", "Next step", billingFinish)]),
       ],
       chat: [
-        message("visitor", "I have a billing question about my September invoice.", [
+        message("visitor", "I have a billing question about the design revisions on my September invoice.", [
           field("service", "Request", "billing question"),
           field("details", "Question about", "September invoice"),
         ]),

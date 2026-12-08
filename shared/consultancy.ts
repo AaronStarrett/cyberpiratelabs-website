@@ -1,20 +1,23 @@
+export const assessmentName = "AI & Workflow Assessment";
+
 export const consultancyServices = [
   {
     id: "strategy",
     name: "AI strategy and advisory",
-    summary: "Decide which workflow is worth fixing first.",
-    situation: "Your team has a list of AI ideas but little evidence about which would help. We follow a real piece of work, from the person who starts it to the person who needs the result.",
+    summary: "Get a paid AI & Workflow Assessment and a prioritized roadmap your team can act on.",
+    situation: "We review the agreed workflows with the people who run them, from the first request through the final handoff. The assessment ends with a written roadmap you can use internally, share with another provider or bring back to CPL.",
     deliverables: [
-      "A paid workflow assessment that maps the handoffs, repeated work and delays.",
-      "Ranked opportunities with the assumptions behind the estimated costs and savings.",
-      "A practical roadmap and a recommended pilot with a measure your team can check.",
+      "A workflow map showing who does each step, where information changes hands and where time is lost.",
+      "A data review showing where records live, who has access and which gaps or inconsistencies to fix first.",
+      "Recommendations ranked by likely benefit, effort and risk, with the assumptions behind cost and savings estimates. We distinguish steps ready for automation from decisions that should stay manual or require human review.",
+      "A prioritized implementation roadmap with next steps, dependencies, human review points and a way to measure whether each change helps.",
     ],
   },
   {
     id: "implementation",
     name: "Implementation and automation",
     summary: "Get a tested workflow that fits the tools your team uses.",
-    situation: "Someone is retyping job details, chasing missing fields or copying updates between systems. We build and test the fix with the people who do that work.",
+    situation: "If you want us to build a recommended fix, implementation is a separately scoped and paid engagement. For a pilot, we agree the workflow, boundaries and success measure, then test it with the people who do the work.",
     deliverables: [
       "A working workflow, integration, internal AI assistant or custom tool, depending on the job.",
       "Tests against agreed examples, including incomplete inputs and exceptions that need a person.",
@@ -47,7 +50,7 @@ export const consultancyServices = [
     id: "transformation",
     name: "Phased digital transformation",
     summary: "Redesign work that crosses teams, one measurable phase at a time.",
-    situation: "A local fix may leave a larger handoff unresolved between the field, dispatch and the office. When a wider change is justified, we plan it with the people responsible for each part.",
+    situation: "An improvement in one department can leave the next team with the same backlog. When a wider change is justified, we work across teams to redesign the handoffs and check the outcome of each phase.",
     deliverables: [
       "A multi-team process design with clear responsibilities across handoffs.",
       "A phased plan to keep, integrate or replace systems where the evidence supports it.",

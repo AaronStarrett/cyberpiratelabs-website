@@ -32,7 +32,7 @@ describe("Worker delivery safety using SQLite and mocked provider services",()=>
     expect(result.status).toBe(201);
     expect(result.json.saved).toBe(true);
     expect(result.json.message).toContain("has been received");
-    expect(result.json.message).not.toMatch(/Google|D1|configured|database/);
+    expect(String(result.json.message).replace(String(result.json.reference), "")).not.toMatch(/Google|D1|configured|database/);
     expect((await sql.get<{count:number}>("SELECT COUNT(*) AS count FROM inquiries"))?.count).toBe(1);
   });
   it("holds historical pending rows when enabling the bridge and excludes old QA even if allowlisted",async()=>{
@@ -128,7 +128,7 @@ describe("Worker delivery safety using SQLite and mocked provider services",()=>
     for(const notifyStatus of ["sent","held","pending_unconfigured","failed","ambiguous"] as const) {
       const message=savedMessage({...record,publicReference,notifyStatus,notifyError:"SECRET_INTERNAL_DIAGNOSTIC"});
       expect(message).toContain(publicReference);
-      expect(message).toContain("not a confirmed appointment");
+      expect(message).toContain("Any meeting or paid work will be agreed separately.");
       expect(message.replace(publicReference,"")).not.toMatch(/Google|D1|SECRET|configured|database|archive/);
       if(notifyStatus!=="sent") expect(message).toContain("astarrett@cyberpiratelabs.com");
     }

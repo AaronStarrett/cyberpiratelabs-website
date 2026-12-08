@@ -6,7 +6,7 @@ import { getSolutionAgentScenario } from "../../shared/agents/solution-scenarios
 import type { AgentStageController } from "./stage/createAgentStage";
 import "../styles/agent-experience.css";
 
-type Props = { initialMode?: AgentMode; compact?: boolean; solution?: string };
+type Props = { initialMode?: AgentMode; initialScenario?: ScenarioId; compact?: boolean; solution?: string };
 const fieldOrder = ["service", "area", "details", "frequency", "timing", "name", "email"];
 
 function Symbol({ kind }: { kind: "phone" | "chat" | "arrow" | "play" | "pause" | "replay" | "check" }) {
@@ -23,9 +23,9 @@ function Symbol({ kind }: { kind: "phone" | "chat" | "arrow" | "play" | "pause" 
 }
 
 /** Local fixed stories, never connected to the live inquiry form or an agent API. */
-export default function AgentExperience({ initialMode = "voice", compact = false, solution }: Props) {
+export default function AgentExperience({ initialMode = "voice", initialScenario = "remodeling", compact = false, solution }: Props) {
   const requestedScenario = getSolutionAgentScenario(solution);
-  const requestedId = requestedScenario?.id ?? "remodeling";
+  const requestedId = requestedScenario?.id ?? initialScenario;
   const [state, dispatch] = useReducer(experienceReducer, { initialMode, requestedId },
     (initial) => initialExperience(initial.initialMode, initial.requestedId));
   const [hydrated, setHydrated] = useState(false);
