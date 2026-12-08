@@ -39,6 +39,8 @@
 .custom-technology > div:last-child p { color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
 .custom-form-note { margin-top: 24px; padding: 18px 20px; border: 1px solid #bcd6cb; border-radius: 8px; color: var(--muted); background: #e4f2e9; line-height: 1.7; font-size: 14px; }
 .contact-path-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-block: 28px; }
+.contact-copy .inquiry-jump { display: none; }
+@media (max-width: 680px) { .contact-copy .inquiry-jump { display: inline-flex; margin-top: 16px; } }
 @media (max-width: 1000px) { .custom-offer-grid, .custom-intro-grid { gap: 40px; } .custom-technology { gap: 40px; } .custom-process { gap: 28px; } }
 @media (max-width: 768px) { .custom-offer { padding-block: 58px; } .custom-offer-grid, .custom-intro-grid, .custom-technology { grid-template-columns: minmax(0, 1fr); gap: 35px; } .custom-intro { padding-bottom: 55px; } .custom-path-card { padding: 27px; } .custom-example-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } .custom-possibilities, .custom-process-section, .custom-technology { padding-block: 55px; } .custom-process { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .custom-process { grid-template-columns: minmax(0, 1fr); } .custom-offer-actions { align-items: flex-start; flex-direction: column; } .custom-offer-actions .button { max-width: 100%; } .custom-path-card { padding: 23px; } }

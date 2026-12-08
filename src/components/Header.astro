@@ -3,14 +3,14 @@ const path = Astro.url.pathname;
 ---
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Cyber Pirate Labs home"><img src="/brand/cpl-logo-160.webp" width="160" height="160" alt="" /><span>Cyber Pirate Labs<small>SOFTWARE AUTOMATION.</small></span></a>
+    <a class="brand" href="/" aria-label="Cyber Pirate Labs home"><img src="/brand/cpl-logo-160.webp" width="160" height="160" alt="" /><span>Cyber Pirate Labs<small>AI &amp; AUTOMATION CONSULTING</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu <span aria-hidden="true">☰</span></button>
     <nav id="site-nav" class="nav" aria-label="Primary">
-      <a href="/solutions/" aria-current={path.startsWith('/solutions/') && !path.includes('/bundles/') ? 'page' : undefined}>Solutions</a>
-      <a href="/solutions/bundles/" aria-current={path.includes('/solutions/bundles/') ? 'page' : undefined}>Bundles</a>
-      <a href="/custom-automation/" aria-current={path === "/custom-automation/" || path === "/consultation/" ? "page" : undefined}>Custom automation</a>
+      <a href="/solutions/" aria-current={path === '/solutions/' ? 'page' : undefined}>Services</a>
       <a href="/#how-it-works">How it works</a>
-      <a class="nav-cta" href="/demo/" aria-current={path === '/demo/' ? 'page' : undefined}>Request a demo <span aria-hidden="true">↗</span></a>
+      <a href="/#about">About</a>
+      <a href="/solutions/#examples">Examples</a>
+      <a class="nav-cta" href="/consultation/" aria-current={path === '/consultation/' ? 'page' : undefined}>Talk about your workflow <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>

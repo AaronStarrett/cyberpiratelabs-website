@@ -191,7 +191,7 @@ export default function AgentExperience({ initialMode = "voice", compact = false
       data-intent={state.intent} data-in-view={state.inView} data-reading={state.reading}
       aria-label={focused ? `${scenario.label}: fictional ${state.mode} demonstration` : "Illustrative CPL voice and chat agent experience"} aria-busy={!hydrated}>
       <div className="agent-experience__framing">
-        <div><h3>{focused ? "Watch this solution at work." : "Watch an inquiry become a clear next step."}</h3>
+        <div><h3>{focused ? "Follow the sample conversation." : "Watch an inquiry become a clear next step."}</h3>
           <p>{focused ? focused.title : "See how a voice or chat agent turns a conversation into an organized request."}</p></div>
         <span className="agent-experience__duration">{durationSeconds} sec <span>· Silent example</span></span>
       </div>

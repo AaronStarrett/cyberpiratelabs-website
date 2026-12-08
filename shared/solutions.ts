@@ -58,7 +58,7 @@ export const solutions: Solution[] = [
     headline: "Give after-hours callers a way to leave a useful request.",
     problem: "Callers reach your business while the team is busy or closed, leaving little context for a callback.",
     benefit: "Start the follow-up with the caller's needs and contact details together.",
-    configuration: "CPL configures and manages a voice assistant with your approved service answers, intake questions, and team email recipient.",
+    configuration: "This example uses a voice assistant with your approved service answers, intake questions, and team email recipient.",
     inclusions: [
       "A greeting that sets expectations when the team cannot answer.",
       "Answers to approved service questions.",
@@ -98,7 +98,7 @@ export const solutions: Solution[] = [
     headline: "Give your team context before a sales call reaches them.",
     problem: "Staff interrupt their work to find out what each caller needs and whether the inquiry fits.",
     benefit: "Use approved questions to identify suitable callers before offering a transfer.",
-    configuration: "CPL configures and manages a voice assistant with qualification questions, transfer criteria, one configured human number, and an unanswered-call fallback.",
+    configuration: "This example uses a voice assistant with qualification questions, transfer criteria, one configured human number, and an unanswered-call fallback.",
     inclusions: [
       "Approved questions about the requested service and location.",
       "Business-defined criteria for offering a transfer.",
@@ -139,7 +139,7 @@ export const solutions: Solution[] = [
     headline: "Turn a vague price question into a request your team can review.",
     problem: "Quote inquiries arrive without the project details needed for a useful response.",
     benefit: "Collect the essentials in one structured brief before your team follows up.",
-    configuration: "CPL configures and manages a chat assistant that asks for project type, approximate size, location, timing, budget, and contact information, then emails the structured request to your team.",
+    configuration: "This example uses a chat assistant that asks for project type, approximate size, location, timing, budget, and contact information, then emails the structured request to your team.",
     inclusions: [
       "Project type and approximate size questions.",
       "Location and preferred timing.",
@@ -182,7 +182,7 @@ export const solutions: Solution[] = [
     headline: "Give routine questions a clear answer on your website.",
     problem: "Visitors wait for basic answers while your team repeats the same information.",
     benefit: "Make approved service, hours, area, and policy information easy to find.",
-    configuration: "CPL configures and manages a chat assistant using the services, opening hours, service areas, and policies your business approves.",
+    configuration: "This example uses a chat assistant using the services, opening hours, service areas, and policies your business approves.",
     inclusions: [
       "Answers grounded in your approved business information.",
       "Service-area and opening-hours guidance.",
@@ -221,7 +221,7 @@ export const solutions: Solution[] = [
     headline: "Help visitors choose a service that fits what they need.",
     problem: "Visitors are unsure which service or package applies to their situation.",
     benefit: "Explain the relevant options and give the visitor a useful page to explore.",
-    configuration: "CPL configures and manages a chat assistant with approved service comparisons, needs-based questions, and links to your existing service pages.",
+    configuration: "This example uses a chat assistant with approved service comparisons, needs-based questions, and links to your existing service pages.",
     inclusions: [
       "Questions about the visitor's needs and situation.",
       "Clear comparisons using your approved service descriptions.",
@@ -261,7 +261,7 @@ export const solutions: Solution[] = [
     headline: "Help new customers arrive prepared for the next step.",
     problem: "New customers are unsure what to prepare, which resources to read, or what happens next.",
     benefit: "Put your approved preparation checklist and onboarding guidance in one conversation.",
-    configuration: "CPL configures and manages a chat assistant with your onboarding steps, preparation checklists, approved resources, and contact instructions.",
+    configuration: "This example uses a chat assistant with your onboarding steps, preparation checklists, approved resources, and contact instructions.",
     inclusions: [
       "An explanation of the first steps and what to expect.",
       "Preparation checklists for your service.",
@@ -300,7 +300,7 @@ export const solutions: Solution[] = [
     headline: "Help customers reach the right booking page with confidence.",
     problem: "Customers hesitate because they do not know which appointment to choose or what it involves.",
     benefit: "Explain the appointment options and point customers to your existing booking link.",
-    configuration: "CPL configures and manages a chat assistant with approved appointment descriptions, preparation answers, and the correct existing booking links.",
+    configuration: "This example uses a chat assistant with approved appointment descriptions, preparation answers, and the correct existing booking links.",
     inclusions: [
       "Questions that clarify the type of appointment needed.",
       "Approved explanations of appointment options.",
@@ -339,7 +339,7 @@ export const solutions: Solution[] = [
     headline: "Give routine support questions a clear starting point.",
     problem: "Repeated basic setup questions delay customers and take time from your support team.",
     benefit: "Guide people through approved safe steps and show a human path when those steps do not resolve the issue.",
-    configuration: "CPL configures and manages a chat assistant with your approved safe troubleshooting steps, stop conditions, and accurate human-contact instructions.",
+    configuration: "This example uses a chat assistant with your approved safe troubleshooting steps, stop conditions, and accurate human-contact instructions.",
     inclusions: [
       "Questions that identify a supported setup issue.",
       "Approved, safe steps in an understandable order.",
@@ -379,7 +379,7 @@ export const solutions: Solution[] = [
     headline: "Give feedback a clear path to the person who can review it.",
     problem: "Complaints arrive in scattered messages without enough detail for staff to understand the issue.",
     benefit: "Collect the issue, contact details, and requested resolution in a concise review brief.",
-    configuration: "CPL configures and manages a chat assistant that collects feedback, emails a summary to the responsible person, and offers your approved human-contact path.",
+    configuration: "This example uses a chat assistant that collects feedback, emails a summary to the responsible person, and offers your approved human-contact path.",
     inclusions: [
       "A calm prompt for what happened and relevant context.",
       "Contact information and the customer's desired resolution.",
@@ -419,7 +419,7 @@ export const solutions: Solution[] = [
     headline: "Help authorized staff find the approved way to do the work.",
     problem: "Staff repeatedly interrupt the owner to locate a documented procedure or training answer.",
     benefit: "Make approved SOPs and training guidance easier to use at the point of need.",
-    configuration: "CPL configures and manages a staff-facing chat experience using approved SOPs and training material. Private material requires verified controlled access before it is made available.",
+    configuration: "This example gives staff a chat assistant that draws on approved SOPs and training material. Private material requires verified controlled access before it is made available.",
     inclusions: [
       "Answers drawn from approved procedures and training material.",
       "Clear steps and links to the relevant approved source.",
@@ -520,7 +520,7 @@ export const bundles: Bundle[] = [
     label: "D",
     delivery: "chat",
     headline: "Give the person helping a customer the procedure they need.",
-    summary: "A staff-facing companion to the other bundles, using approved SOPs and training material behind verified controlled access when the material is private.",
+    summary: "Staff can look up approved procedures and training material. Private material requires verified controlled access.",
     solutionSlugs: ["employee-procedure-help-desk"],
     steps: [
       { title: "Verify staff access", description: "Private material is available only through a deployment with verified controlled access." },

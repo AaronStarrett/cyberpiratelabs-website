@@ -1,6 +1,4 @@
 ---
-import { customConsultation } from "../../shared/custom-automation";
-
 interface Props {
   sourcePath: string;
   showLead?: boolean;
@@ -9,18 +7,17 @@ interface Props {
 
 const { sourcePath, showLead = true, requestKind = "demo" } = Astro.props;
 const isCustom = requestKind === "custom";
-const requestLabel = isCustom ? "Request a custom automation consultation" : "Request a CPL Demo";
+const requestLabel = isCustom ? "Send workflow inquiry" : "Ask about this example";
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 ---
 <div class="inquiry-card">
   <div class="inquiry-heading">
-    <span class="kicker">Let’s talk about your business</span>
-    <h2 id="inquiry-heading-title">{requestLabel}</h2>
+    <h2 id="inquiry-heading-title" tabindex="-1">{isCustom ? "Your workflow inquiry" : "Your example inquiry"}</h2>
   </div>
-  {showLead && <p id="inquiry-lead" class="inquiry-lead">{isCustom ? "Start with your business and the process you want to improve. We will assess the fit before defining an implementation scope." : "Explore a core solution for the work your business handles. Start with three details; everything else is optional."}</p>}
+  {showLead && <p id="inquiry-lead" class="inquiry-lead">Give us your name, email and business so we can follow up. The other details are optional.</p>}
   {!siteKey && <p class="status verification-notice" role="status">The verification check is unavailable right now. Please use the email option below.</p>}
   <form id="inquiry" class="form" method="post" action="/api/inquiries" novalidate data-turnstile-site-key={siteKey}>
-    <p id="selected-solution" class="status form-field-wide" hidden={!isCustom}>{isCustom ? `Your selected request: ${customConsultation.name}. Add your business context below.` : ""}</p>
+    <p id="selected-solution" class="status form-field-wide" hidden></p>
     <div id="form-status" class="status form-field-wide" role="status" aria-live="polite" tabindex="-1" hidden></div>
     <div class="hp" aria-hidden="true">
       <label for="cpl_leave_blank">Leave blank</label>
@@ -51,19 +48,19 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       <input id="inquiry-website" name="currentTools" type="url" autocomplete="url" inputmode="url" maxlength="300" placeholder="https://example.com" aria-describedby="website-error" />
       <p id="website-error" class="error" hidden></p>
     </div>
-    <div class="form-field form-field-wide">
-      <label for="inquiry-interest">What interests you? <span class="optional-label">Optional</span></label>
+    <div class="form-field form-field-wide" hidden={isCustom}>
+      <label for="inquiry-interest">Which example interests you? <span class="optional-label">Optional</span></label>
       <select id="inquiry-interest" name="interest" aria-describedby="interest-error">
-        <option value="not-sure">{isCustom ? "Custom automation consultation" : "Not sure yet"}</option>
-        <option value="voice">CPL AI Voice Agents</option>
-        <option value="chat">CPL AI Chat Agents</option>
-        <option value="both">Voice + Chat</option>
+        <option value="not-sure">Not sure yet</option>
+        <option value="voice">Voice workflow</option>
+        <option value="chat">Chat workflow</option>
+        <option value="both">Voice and chat workflows</option>
       </select>
       <p id="interest-error" class="error" hidden></p>
     </div>
     <div class="form-field form-field-wide">
-      <label for="inquiry-problem">What would you like help handling? <span class="optional-label">Optional</span></label>
-      <textarea id="inquiry-problem" name="workflowProblem" maxlength="2000" aria-describedby="workflow-hint workflow-error" placeholder={isCustom ? "Describe the process, current tools, recurring work and the outcome you need." : "Routine questions, after-hours inquiries, lead details, requests that need a person…"}>{isCustom ? customConsultation.context : ""}</textarea>
+      <label for="inquiry-problem">Where does work get stuck? <span class="optional-label">Optional</span></label>
+      <textarea id="inquiry-problem" name="workflowProblem" maxlength="2000" aria-describedby="workflow-hint workflow-error" placeholder="Who handles the work today? What would you like to make easier?">{isCustom ? "I'd like to discuss a workflow with CPL.\n\n" : ""}</textarea>
       <p id="workflow-hint" class="form-hint">A little context is welcome. Please leave out sensitive customer records, payment details, passwords, and credentials.</p>
       <p id="workflow-error" class="error" hidden></p>
     </div>
@@ -72,9 +69,9 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
     <div id="inquiry-turnstile" class="form-field-wide"></div>
     <p id="turnstile-error" class="error form-field-wide" hidden></p>
     <button type="submit" id="submit-inquiry" class="inquiry-submit">{requestLabel} <span aria-hidden="true">↗</span></button>
-    <p class="form-privacy form-field-wide">We use these details to handle your inquiry. This does not book a meeting or subscribe you to a newsletter. <a href="/privacy/">Privacy details</a></p>
+    <p class="form-privacy form-field-wide">We use these details to respond to your inquiry. We’ll arrange any meeting or paid work separately. <a href="/privacy/">Privacy details</a></p>
   </form>
-  <p class="inquiry-fallback">Prefer email, or having trouble with the form? <a href={isCustom ? "mailto:astarrett@cyberpiratelabs.com?subject=Custom%20Automation%20Consultation" : "mailto:astarrett@cyberpiratelabs.com?subject=CPL%20Demo%20Request"}>astarrett@cyberpiratelabs.com</a></p>
+  <p class="inquiry-fallback">Prefer email, or having trouble with the form? <a href={isCustom ? "mailto:astarrett@cyberpiratelabs.com?subject=Workflow%20Inquiry" : "mailto:astarrett@cyberpiratelabs.com?subject=Workflow%20Example%20Inquiry"}>astarrett@cyberpiratelabs.com</a></p>
   <noscript><p class="status">The verification check needs JavaScript. Please use the email link above for your request.</p></noscript>
 </div>
 
@@ -95,15 +92,12 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
     if (selection) {
       if ("requestKind" in selection && selection.requestKind === "custom") {
         const title = document.querySelector('#inquiry-heading-title');
-        const lead = document.querySelector('#inquiry-lead');
-        if (title) title.textContent = "Request a custom automation consultation";
-        if (lead) lead.textContent = "Start with your business and the process you want to improve. We will assess the fit before defining an implementation scope.";
-        if (button) button.textContent = "Request a custom automation consultation";
-        const exploring = interest?.querySelector('option[value="not-sure"]');
-        if (exploring) exploring.textContent = "Custom automation consultation";
+        if (title) title.textContent = "Your workflow inquiry";
+        if (button) button.textContent = "Send workflow inquiry";
+        if (interest?.parentElement) interest.parentElement.hidden = true;
       }
       const problem = form.querySelector<HTMLTextAreaElement>('#inquiry-problem');
-      if (problem && !problem.value) problem.value = selection.context;
+      if (problem && problem.value === problem.defaultValue) problem.value = selection.context;
       if (interest) interest.value = selection.interest;
       const selected = form.querySelector<HTMLElement>('#selected-solution');
       if (selected) { selected.hidden = false; selected.textContent = `Your selected request: ${selection.name}. Add your business context below.`; }
@@ -303,7 +297,6 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
   .inquiry-card { position: relative; padding: clamp(1.5rem, 4vw, 3rem); color: #102d43; background: linear-gradient(145deg, #fff, #eefafa); border: 1px solid rgba(25, 100, 115, .16); border-radius: 1.8rem; box-shadow: 0 25px 70px rgba(7, 53, 72, .11), inset 0 1px 0 #fff; }
   .inquiry-card [hidden] { display: none !important; }
   .inquiry-heading { margin-bottom: 1rem; }
-  .inquiry-heading .kicker { color: #156c77; font-size: .75rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
   .inquiry-heading h2 { margin: .65rem 0 0; color: #0a2b43; font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -.04em; }
   .inquiry-lead { max-width: 42rem; margin: 0 0 1.7rem; color: #496675; line-height: 1.6; }
   .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 1rem; }

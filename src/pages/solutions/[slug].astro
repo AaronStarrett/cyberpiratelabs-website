@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import SolutionDetail from "../../components/SolutionDetail.astro";
 import { solutions, type Solution } from "../../../shared/solutions";
-import { breadcrumbSchema, serviceSchema } from "../../../shared/seo";
+import { breadcrumbSchema } from "../../../shared/seo";
 
 export function getStaticPaths() {
   return solutions.map(solution => ({ params: { slug: solution.slug }, props: { solution } }));
@@ -10,11 +10,11 @@ export function getStaticPaths() {
 interface Props { solution: Solution; }
 const { solution } = Astro.props;
 const path = `/solutions/${solution.slug}/`;
-const jsonLd = [
-  serviceSchema({ name: solution.name, description: solution.configuration, path }),
-  breadcrumbSchema([{ name: "All solutions", path: "/solutions/" }, { name: solution.name, path }]),
-];
+const jsonLd = breadcrumbSchema([
+  { name: "Workflow examples", path: "/solutions/#examples" },
+  { name: solution.name, path },
+]);
 ---
-<Base title={`${solution.name} | Cyber Pirate Labs`} description={solution.benefit} jsonLd={jsonLd}>
+<Base title={`${solution.name} Example | Cyber Pirate Labs`} description={`Illustrative ${solution.delivery} workflow. ${solution.benefit}`} jsonLd={jsonLd}>
   <SolutionDetail solution={solution} />
 </Base>

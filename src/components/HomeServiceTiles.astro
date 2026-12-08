@@ -28,8 +28,8 @@ const robotProfiles: Record<Solution["id"], {head: string; arm: string}> = {
 };
 ---
 <div class="automation-service-index cpl-service-tiles">
-  {solutionGroups.map(group => <section class="cpl-service-group" aria-labelledby={`group-${group.id}`}>
-    <p class="cpl-service-group__heading" id={`group-${group.id}`}>{group.label}</p>
+  {solutionGroups.map(group => <section id={group.id} class="cpl-service-group" aria-labelledby={`group-${group.id}`}>
+    <h3 class="cpl-service-group__heading" id={`group-${group.id}`}>{group.label}</h3>
     <ul class="cpl-service-group__list">
       {solutions.filter(solution => solution.group === group.id).map(solution => <li class="cpl-service-group__item">
         <a class="cpl-service-tile" href={`/solutions/${solution.slug}/`} data-home-service={solution.id}>
@@ -77,7 +77,7 @@ const robotProfiles: Record<Solution["id"], {head: string; arm: string}> = {
               </>}
             </svg>
           </span>
-          <div class="cpl-service-tile__copy"><h3 class="cpl-service-tile__name">{solution.name}</h3><p class="cpl-service-tile__outcome">{benefits[solution.id]}</p></div>
+          <div class="cpl-service-tile__copy"><h4 class="cpl-service-tile__name">{solution.name}</h4><p class="cpl-service-tile__outcome">{benefits[solution.id]}</p></div>
           <span class="cpl-service-tile__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></span>
         </a>
       </li>)}

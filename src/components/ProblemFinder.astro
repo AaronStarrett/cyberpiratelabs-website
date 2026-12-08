@@ -5,16 +5,16 @@ import { businessProblems } from "../../shared/solution-selection";
 ---
 <section id="solutions" class="solution-finder">
   <div class="wrap">
-    <div class="section-heading"><div><p class="eyebrow">Start with the work that gets repeated</p><h2>What needs a<br /><span>clearer next step?</span></h2></div><p>Ten core solutions for familiar business problems. Explore the useful outcome first; CPL configures and manages the voice or chat software that delivers the agreed assistance.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">Start with the work that gets repeated</p><h2>What needs a<br /><span>clearer next step?</span></h2></div><p>Explore fictional examples of everyday requests, routine questions and team handoffs. Choose a problem to see how an example works.</p></div>
     <div class="problem-options" role="group" aria-label="Choose a business problem">
-      <button type="button" data-problem="all" aria-pressed="true" aria-controls="solution-results">All solutions <span>10</span></button>
+      <button type="button" data-problem="all" aria-pressed="true" aria-controls="solution-results">All examples <span>10</span></button>
       {businessProblems.map(problem => <button type="button" data-problem={problem.id} data-matches={problem.solutions.join(',')} aria-pressed="false" aria-controls="solution-results">{problem.label}<span aria-hidden="true">↗</span></button>)}
     </div>
-    <div class="finder-next"><p id="solution-match-status" role="status" aria-live="polite">Explore all ten solutions below.</p><a id="solution-match-next" class="text-link" href="/solutions/">Open the solutions guide ↗</a></div>
+    <div class="finder-next"><p id="solution-match-status" role="status" aria-live="polite">Explore all workflow examples below.</p><a id="solution-match-next" class="text-link" href="/solutions/#examples">Browse workflow examples ↗</a></div>
     <div id="solution-results" class="home-solution-grid">
       {solutions.map(solution => <div class="home-solution" data-solution-id={solution.id} data-demo-href={demoRequestHref({solution:solution.slug})} data-solution-name={solution.name}><SolutionCard solution={solution} compact /></div>)}
     </div>
-    <noscript><p class="finder-static">All ten solutions are listed above. Open any solution to explore its sample and request a demonstration.</p></noscript>
+    <noscript><p class="finder-static">Open an example above to read the sample and follow the handoff.</p></noscript>
   </div>
 </section>
 <script>
@@ -30,10 +30,10 @@ import { businessProblems } from "../../shared/solution-selection";
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       cards.forEach(card => { card.hidden = !all && !ids.includes(card.dataset.solutionId ?? ''); });
       const shown = cards.filter(card => !card.hidden);
-      if (status) status.textContent = all ? 'Explore all ten solutions below.' : `${shown.length} ${shown.length === 1 ? 'solution fits' : 'solutions fit'} this problem. Explore a sample, then ask CPL to show it for your business.`;
+      if (status) status.textContent = all ? 'Explore all workflow examples below.' : `${shown.length} ${shown.length === 1 ? 'example illustrates' : 'examples illustrate'} this problem. Open a sample to follow the steps.`;
       if (next) {
-        next.href = all ? '/solutions/' : shown[0]?.dataset.demoHref ?? '/demo/';
-        next.textContent = all ? 'Open the solutions guide ↗' : `Request a relevant demo ↗`;
+        next.href = all ? '/solutions/#examples' : shown[0]?.dataset.demoHref ?? '/demo/';
+        next.textContent = all ? 'Browse workflow examples ↗' : `Talk about your workflow ↗`;
       }
     });
   }

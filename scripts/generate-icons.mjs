@@ -30,13 +30,13 @@ const artwork = Buffer.from(`<svg width="1200" height="630" viewBox="0 0 1200 63
   <path d="M64 151H1136" stroke="#aacdc2" stroke-width="1"/>
   <rect x="61" y="40" width="86" height="86" rx="14" fill="#fff"/>
   <text x="169" y="82" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#052b4e">Cyber Pirate Labs</text>
-  <text x="170" y="112" font-family="Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="2.5" fill="#076b8f">SOFTWARE SOLUTIONS FOR BUSINESS</text>
+  <text x="170" y="112" font-family="Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="2.5" fill="#076b8f">HANDS-ON CONSULTING</text>
 
-  <text x="62" y="246" font-family="Arial,sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#052b4e">SOFTWARE</text>
+  <text x="62" y="246" font-family="Arial,sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#052b4e">AI &amp;</text>
   <text x="62" y="323" font-family="Arial,sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#076b8f">AUTOMATION.</text>
-  <text x="66" y="395" font-family="Arial,sans-serif" font-size="31" font-weight="600" fill="#052b4e">Business problems.</text>
-  <text x="66" y="435" font-family="Arial,sans-serif" font-size="31" font-weight="600" fill="#052b4e">Software solutions.</text>
-  <text x="67" y="488" font-family="Arial,sans-serif" font-size="20" fill="#375f6e">Platform and tech stack agnostic.</text>
+  <text x="66" y="395" font-family="Arial,sans-serif" font-size="31" font-weight="600" fill="#052b4e">Find the bottleneck.</text>
+  <text x="66" y="435" font-family="Arial,sans-serif" font-size="31" font-weight="600" fill="#052b4e">Build the fix. Train your team.</text>
+  <text x="67" y="488" font-family="Arial,sans-serif" font-size="20" fill="#375f6e">Start with one workflow.</text>
   <path d="M66 531H606" stroke="#aacdc2" stroke-width="1"/>
   <text x="67" y="569" font-family="Arial,sans-serif" font-size="20" fill="#052b4e">cyberpiratelabs.com</text>
 

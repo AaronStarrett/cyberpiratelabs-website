@@ -21,13 +21,13 @@ export function demoSelection(params: URLSearchParams) {
   if (solution) return {
     name: solution.name,
     interest: solution.delivery,
-    context: `I'd like a demonstration of ${solution.name} (${solution.delivery === "voice" ? "Voice" : "Chat"}).\nBusiness problem: ${solution.problem}\n\nMy business context: `,
+    context: `I'd like to discuss a workflow like ${solution.name} (${solution.delivery === "voice" ? "Voice" : "Chat"}).\nBusiness problem: ${solution.problem}\n\nMy business context: `,
   };
   const bundle = bundles.find(item => item.slug === params.get("bundle"));
   if (bundle) return {
     name: bundle.name,
     interest: bundle.delivery,
-    context: `I'd like a demonstration of the ${bundle.name} bundle.\nSolutions: ${bundle.solutionSlugs.map(slug => solutions.find(item => item.slug === slug)?.name).join(", ")}.\n\nMy business context: `,
+    context: `I'd like to discuss a workflow like ${bundle.name}.\nExample steps: ${bundle.solutionSlugs.map(slug => solutions.find(item => item.slug === slug)?.name).join(", ")}.\n\nMy business context: `,
   };
   if (params.get("consultation") === "custom-automation") return customConsultation;
   return null;
