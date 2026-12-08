@@ -6,14 +6,18 @@ const id = "OfflineTestOnly";
 const calendar = "https://calendar.google.com";
 
 describe("optional intro-call booking link", () => {
+  it("uses the published CPL booking page when the setting is absent", () => {
+    expect(introCallBookingUrl(undefined)).toBe("https://calendar.app.google/6RQGjf22yYQLbMUUA");
+  });
+
   it.each([
-    undefined, "", "   ", "invalid", "/calendar", "https://calendar.app.google/",
+    "", "   ", "invalid", "/calendar", "https://calendar.app.google/",
     `${calendar}/calendar/u/0/r`, `${calendar}/calendar/embed?src=private`,
     `${calendar}/calendar/ical/team/private/basic.ics`, `${calendar}/calendar/appointments/schedules/`,
     `http://calendar.app.google/${id}`, `https://calendar.app.google.example.org/${id}`,
     `https://calendar.app.google@other.example/${id}`, `https://user@calendar.app.google/${id}`,
     `https://calendar.app.google:1234/${id}`,
-  ])("hides booking for missing or unrelated input %s", (value) => {
+  ])("hides booking for empty or unrelated input %s", (value) => {
     expect(introCallBookingUrl(value)).toBeUndefined();
   });
 

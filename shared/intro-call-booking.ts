@@ -1,6 +1,8 @@
+const defaultIntroCallBookingUrl = "https://calendar.app.google/6RQGjf22yYQLbMUUA";
+
 /** Google supplies either a single booking page or a short link to it. */
-export function introCallBookingUrl(value: string | undefined): string | undefined {
-  if (!value?.trim()) return undefined;
+export function introCallBookingUrl(value = defaultIntroCallBookingUrl): string | undefined {
+  if (!value.trim()) return undefined;
 
   let url: URL;
   try {
