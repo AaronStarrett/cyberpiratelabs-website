@@ -4,8 +4,8 @@ export const consultancyServices = [
   {
     id: "strategy",
     name: "AI strategy and advisory",
-    summary: "Get a paid AI & Workflow Assessment and a prioritized roadmap your team can act on.",
-    situation: "We review the agreed workflows with the people who run them, from the first request through the final handoff. The assessment ends with a written roadmap you can use internally, share with another provider or bring back to CPL.",
+    summary: "Find out what to automate, what needs better data and which decisions to keep with people.",
+    situation: "You keep the assessment report. It maps how the work happens today and explains which changes are worth making first, so you can decide where to spend time and money.",
     deliverables: [
       "A workflow map showing who does each step, where information changes hands and where time is lost.",
       "A data review showing where records live, who has access and which gaps or inconsistencies to fix first.",
@@ -16,8 +16,8 @@ export const consultancyServices = [
   {
     id: "implementation",
     name: "Implementation and automation",
-    summary: "Get a tested workflow that fits the tools your team uses.",
-    situation: "If you want us to build a recommended fix, implementation is a separately scoped and paid engagement. For a pilot, we agree the workflow, boundaries and success measure, then test it with the people who do the work.",
+    summary: "Put the recommended change to work in your own systems, with a tested workflow your team can run.",
+    situation: "If you commission a build, we agree on a fixed price for a defined scope. We build in your environment, test the agreed result with your team and hand over the operating instructions.",
     deliverables: [
       "A working workflow, integration, internal AI assistant or custom tool, depending on the job.",
       "Tests against agreed examples, including incomplete inputs and exceptions that need a person.",
@@ -27,8 +27,8 @@ export const consultancyServices = [
   {
     id: "training",
     name: "Team training and rollout",
-    summary: "Train each role to run a newly implemented workflow and handle exceptions.",
-    situation: "A change that looks clear in a demo can be harder to use on a busy shift. We train each role on its own tasks, including when to review an output or ask for help.",
+    summary: "Give the people running a new workflow the practice to review results, resolve exceptions and take over.",
+    situation: "Your staff practice the jobs they will actually do. The person approving a result learns what to check, and the person maintaining the workflow learns how to recover when a step fails.",
     deliverables: [
       "Role-based training using examples from the work your team does.",
       "A handoff guide with review points, approval responsibilities and a path for exceptions.",
@@ -38,8 +38,8 @@ export const consultancyServices = [
   {
     id: "support",
     name: "Ongoing support and improvement",
-    summary: "Arrange monthly help for a workflow once it is in use.",
-    situation: "Forms change, connections fail and new exceptions turn up. If you want ongoing help, we agree which workflows to cover and who handles each kind of issue.",
+    summary: "Keep an existing workflow running as your forms, systems and business rules change.",
+    situation: "For optional monthly support, we agree on a separate scope covering the workflows to monitor, who responds to failures and which improvements fit within the agreed limits.",
     deliverables: [
       "An optional monthly scope listing covered workflows, maintenance and monitoring.",
       "Agreed limits for fixes, improvements and support requests.",
@@ -49,8 +49,8 @@ export const consultancyServices = [
   {
     id: "transformation",
     name: "Phased digital transformation",
-    summary: "Redesign work that crosses teams, one measurable phase at a time.",
-    situation: "An improvement in one department can leave the next team with the same backlog. When a wider change is justified, we work across teams to redesign the handoffs and check the outcome of each phase.",
+    summary: "Reduce rework across departments and measure what changes at each handoff.",
+    situation: "When the same issue crosses several teams, we map their handoffs together. Each phase has an owner and a measure of success, so you can review the result before deciding whether to expand.",
     deliverables: [
       "A multi-team process design with clear responsibilities across handoffs.",
       "A phased plan to keep, integrate or replace systems where the evidence supports it.",
@@ -60,8 +60,8 @@ export const consultancyServices = [
   {
     id: "education",
     name: "AI Education",
-    summary: "Learn to use existing AI tools through 1:1 coaching, group classes or private company workshops.",
-    situation: "Choose AI Education on its own. Sessions are available virtually or in person in Indiana by arrangement.",
+    summary: "Put the AI tools you already use to work through 1:1 coaching, group classes or private company workshops.",
+    situation: "On the free intro call, discuss what you want to learn. If a standalone class fits, choose the format and agree on a price and date. Sessions are available virtually or in person in Indiana by arrangement.",
     deliverables: [
       "Individual 1:1 coaching focuses on a task you bring, with time to practice and ask questions.",
       "Group classes give participants guided practice with tasks such as drafting a follow-up and checking it against the source.",

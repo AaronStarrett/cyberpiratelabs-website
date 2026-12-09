@@ -140,22 +140,30 @@ function cplEligible_(p,props) {
 }
 function cplMail_(p) {
   var submitted=Utilities.formatDate(new Date(p.createdAt),"America/New_York","yyyy-MM-dd HH:mm:ss z");
+  var services={
+    strategy:"AI strategy and advisory",implementation:"Implementation and automation",training:"Team training and rollout",
+    support:"Ongoing support and improvement",transformation:"Phased digital transformation",education:"AI Education"
+  };
   var interests={ voice:"CPL AI Voice Agents",chat:"CPL AI Chat Agents",both:"Voice + Chat","not-sure":"Not sure yet" };
+  var consulting=p.sourcePath==="/consultation/" || (p.interest!=="implementation" && Object.prototype.hasOwnProperty.call(services,p.interest));
+  var interest=consulting && Object.prototype.hasOwnProperty.call(services,p.interest) ? services[p.interest] : interests[p.interest]||p.interest;
+  var title=consulting?"New CPL Consulting Inquiry":"New CPL Demo Request";
+  var note=consulting?"Follow up by replying to this message. Any meeting is arranged separately.":"This is a demo request, not a confirmed appointment.";
   var pairs=[
     ["Reference",p.reference],["Submitted",submitted+" (America/New_York)"],["Name",p.name],["Email",p.email],
     ["Business / company",p.company],["Phone",p.phone],["Business website / existing tools",p.currentTools],
-    ["Interest",interests[p.interest]||p.interest],["What they would like help handling",p.workflowProblem],
+    ["Interest",interest],["What they would like help handling",p.workflowProblem],
     ["Service category",p.serviceCategory],["Team size",p.teamSize],["Scenario interest",p.scenarioInterest],
     ["Marketing consent",p.marketingConsent?"Yes":"No"],["Source page",p.sourcePath],["Submitted timestamp (UTC)",p.createdAt]
   ];
-  var body="New CPL Demo Request\n\n"+pairs.map(function(pair) { return pair[0]+": "+(pair[1]||"Not provided"); }).join("\n\n")
-    +"\n\nThis is a demo request, not a confirmed appointment.";
-  var html="<h2>New CPL Demo Request</h2><table>"+pairs.map(function(pair) {
+  var body=title+"\n\n"+pairs.map(function(pair) { return pair[0]+": "+(pair[1]||"Not provided"); }).join("\n\n")
+    +"\n\n"+note;
+  var html="<h2>"+title+"</h2><table>"+pairs.map(function(pair) {
     return "<tr><th align=\"left\" valign=\"top\" style=\"padding:8px\">"+cplEscape_(pair[0])
       +"</th><td style=\"padding:8px;white-space:pre-wrap\">"+cplEscape_(pair[1]||"Not provided")+"</td></tr>";
-  }).join("")+"</table><p>This is a demo request, not a confirmed appointment.</p>";
+  }).join("")+"</table><p>"+note+"</p>";
   return { to:"astarrett@cyberpiratelabs.com",replyTo:p.email,name:"Cyber Pirate Labs",
-    subject:"New CPL Demo Request — "+(p.company||"Company not provided")+" — "+p.reference,body:body,htmlBody:html };
+    subject:title+" — "+(p.company||"Company not provided")+" — "+p.reference,body:body,htmlBody:html };
 }
 function cplArchive_(p,props) {
   var sheetId=props.getProperty("SHEET_ID"),folderId=props.getProperty("FOLDER_ID");

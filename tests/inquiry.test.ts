@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { consultancyServices } from "../shared/consultancy";
 import { archiveBody } from "../shared/inquiry/google";
 import { handleInquiryPost, handleOperator, retryDue } from "../shared/inquiry/http";
 import type { InquiryRecord } from "../shared/inquiry/types";
@@ -122,6 +123,82 @@ describe("agent demo request validation", () => {
 });
 
 describe("inquiry persistence", () => {
+  const consultingCases = [...consultancyServices, {id: "not-sure", name: "Not sure yet"}].flatMap(({ id, name }) => [
+    { id, name, profile: "business", company: "Sample Company" },
+    { id, name, profile: "individual with a blank organization", company: "  " },
+    { id, name, profile: "individual without an organization field", company: undefined },
+  ]);
+  it.each(consultingCases)(
+    "saves and delivers the $name inquiry once for a $profile", async ({ id, name, company }) => {
+      const sql = createTestSql();
+      const runtime = createScriptMock({ props: { ARCHIVE_ENABLED: "true", SHEET_ID: "mocked-sheet" } });
+      const bridge = mockedBridgeFetch(runtime);
+      const fetchImpl: typeof fetch = (input, init) => String(input).includes("turnstile")
+        ? Promise.resolve(jsonResponse({ success: true })) : bridge(input, init);
+      const env = {
+        RATE_LIMIT_SALT: salt, TURNSTILE_SECRET: "secret", GOOGLE_APPS_SCRIPT_URL: "https://script.google.com/macros/s/mocked/exec",
+        GOOGLE_HMAC_SECRET: TEST_HMAC, NOTIFICATION_ENABLED_AFTER: TEST_CUTOFF, GOOGLE_ARCHIVE_ENABLED: "true",
+      };
+      const body = inquiryBody({
+        formKind: "consulting", company, interest: id, workflowProblem: "",
+        phone: "+1 (555) 010-0142", currentTools: "https://example.com", sourcePath: "/consultation/",
+      });
+      const now = Date.now();
+      const saved = await handleInquiryPost(post(body), sql, env, fetchImpl, now);
+      expect(saved.status).toBe(201);
+      expect(saved.json).toMatchObject({ storage: "saved", notification: "sent", google: "synced" });
+      const storedCompany = company?.trim() || null;
+      const row = await sql.get("SELECT interest, workflow_problem, company, current_tools, phone FROM inquiries");
+      expect(row).toMatchObject({
+        interest: id, workflow_problem: "Website inquiry. No additional question provided.",
+        company: storedCompany, current_tools: "https://example.com", phone: "+1 (555) 010-0142",
+      });
+      expect(runtime.sheetRows[1]).toContain(id);
+      const retried = await handleInquiryPost(post({ ...body, company: storedCompany ?? undefined }), sql, env, fetchImpl, now + 1000);
+      expect(retried.json).toMatchObject({ duplicate: true, reference: saved.json.reference });
+      expect(runtime.mails).toHaveLength(1);
+      expect(runtime.sheetRows).toHaveLength(2); // header and one inquiry
+      expect(runtime.mails[0]).toMatchObject({
+        to: "astarrett@cyberpiratelabs.com", replyTo: "casey@example.com",
+        subject: "New CPL Consulting Inquiry — " + (storedCompany ?? "Company not provided") + " — " + saved.json.reference,
+        body: expect.stringContaining("Interest: " + name),
+      });
+      expect(runtime.mails[0].body.split("\n\n")).toContain("Business / company: " + (storedCompany ?? "Not provided"));
+    },
+  );
+
+  it("preserves the original implementation API contract alongside the website form", () => {
+    const legacy = inquiryBody({ interest: "implementation", currentTools: "Email and spreadsheets" });
+    expect(validateInquiry(legacy).ok).toBe(true);
+    expect(validateInquiry({ ...legacy, workflowProblem: "" }).ok).toBe(false);
+    const form = { ...legacy, formKind: "consulting", company: "Sample Team", workflowProblem: "Cost?" };
+    expect(validateInquiry(form).errors.currentTools).toBeTruthy();
+    expect(validateInquiry({ ...form, currentTools: "", company: "" }).value?.company).toBeNull();
+    expect(validateInquiry({ ...form, currentTools: "https://example.com" }).ok).toBe(true);
+    expect(validateInquiry({ ...form, interest: "made-up" }).errors.interest).toBeTruthy();
+  });
+
+  it.each([undefined, null, "", "voice", "chat", "both", "early-access", "partnership", "demonstration", "unknown"])(
+    "rejects missing or non-consulting interest %s before saving a consulting form", async interest => {
+      const sql = createTestSql();
+      const result = await handleInquiryPost(post(inquiryBody({ formKind: "consulting", company: "Sample Team", interest })), sql,
+        { RATE_LIMIT_SALT: salt, TURNSTILE_SECRET: "secret" }, async () => jsonResponse({ success: true }), 1000);
+      expect(result.status).toBe(422);
+      expect(result.json.errors).toHaveProperty("interest");
+      expect(await sql.get("SELECT COUNT(*) AS count FROM inquiries")).toEqual({count: 0});
+    },
+  );
+
+  it("accepts an education inquiry from an individual without inventing a company", async () => {
+    const sql = createTestSql();
+    const result = await handleInquiryPost(post(inquiryBody({
+      formKind: "consulting", company: "", interest: "education", workflowProblem: "1:1 coaching?",
+    })), sql, { RATE_LIMIT_SALT: salt, TURNSTILE_SECRET: "secret" }, async () => jsonResponse({ success: true }), 1000);
+    expect(result.status).toBe(201);
+    expect(await sql.get("SELECT interest, company, workflow_problem FROM inquiries"))
+      .toEqual({interest: "education", company: null, workflow_problem: "1:1 coaching?"});
+  });
+
   it("stores a minimal agent demo request and reports downstream delivery separately", async () => {
     const sql = createTestSql();
     const body = inquiryBody({
@@ -200,12 +277,15 @@ describe("inquiry persistence", () => {
     expect(changed.status).toBe(409);
   });
 
-  it("does not save a honeypot or a failed verification", async () => {
+  it.each([
+    { label: "legacy inquiry", fields: {} },
+    { label: "individual consulting inquiry", fields: { formKind: "consulting", interest: "not-sure", sourcePath: "/consultation/" } },
+  ])("does not save a $label with a honeypot or a failed verification", async ({ fields }) => {
     const sql = createTestSql();
     const env = { RATE_LIMIT_SALT: salt, TURNSTILE_SECRET: "secret" };
     const fetchImpl = async () => jsonResponse({ success: false });
-    const honeypot = await handleInquiryPost(post(inquiryBody({ cpl_leave_blank: "http://spam.test" })), sql, env, fetchImpl, 1_000);
-    const failed = await handleInquiryPost(post(inquiryBody()), sql, env, fetchImpl, 1_000);
+    const honeypot = await handleInquiryPost(post(inquiryBody({ ...fields, cpl_leave_blank: "http://spam.test" })), sql, env, fetchImpl, 1_000);
+    const failed = await handleInquiryPost(post(inquiryBody(fields)), sql, env, fetchImpl, 1_000);
     expect(honeypot.status).toBe(400);
     expect(failed.status).toBe(400);
     const count = await sql.get<{ count: number }>("SELECT COUNT(*) AS count FROM inquiries");

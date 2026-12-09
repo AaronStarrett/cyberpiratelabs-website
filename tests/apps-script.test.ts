@@ -5,6 +5,13 @@ import { createScriptMock, decodedResult, mockedBridgeFetch, testEnvelope, testR
 
 const env={GOOGLE_APPS_SCRIPT_URL:"https://script.google.com/macros/s/mocked/exec",GOOGLE_HMAC_SECRET:TEST_HMAC,NOTIFICATION_ENABLED_AFTER:TEST_CUTOFF};
 describe("Apps Script bridge contract (mocked services; no real mail)",()=>{
+  it("keeps the original notification for a legacy implementation interest outside consultation",async()=>{
+    const record=await testRecord({ interest:"implementation",sourcePath:"/demo/" });
+    const runtime=createScriptMock();
+    await postArchive(env,record,mockedBridgeFetch(runtime),Date.now());
+    expect(runtime.mails[0].subject).toContain("New CPL Demo Request");
+    expect(runtime.mails[0].body).toContain("Interest: implementation");
+  });
   it("sends readable HTML and plain text with a fixed recipient, correct Reply-To, all optional details, and safe escaping",async()=>{
     const record=await testRecord();
     const runtime=createScriptMock();

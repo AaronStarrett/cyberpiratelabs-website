@@ -1,4 +1,5 @@
 ---
+import IntroCallBooking from "../components/IntroCallBooking.astro";
 import Base from "../layouts/Base.astro";
 import InquiryForm from "../components/InquiryForm.astro";
 import "../styles/custom-automation.css";
@@ -13,8 +14,8 @@ import "../styles/custom-automation.css";
         <a class="text-link inquiry-jump" href="#inquiry-heading-title">Go to the inquiry form <span aria-hidden="true">↓</span></a>
         <p class="contact-note">When you follow an inquiry link from an example, its details appear in the form. You can edit them before you send.</p>
         <div class="contact-path-links">
-          <a class="text-link" href="/assessment/">Explore the AI &amp; Workflow Assessment <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="/#experience">Try the illustrative walkthrough <span aria-hidden="true">↗</span></a>
+          <IntroCallBooking variant="button" />
+          <a class="text-link" href="/assessment/">See what the assessment includes <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <InquiryForm sourcePath="/demo/" />

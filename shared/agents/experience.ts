@@ -3,7 +3,7 @@ import {
   type AgentMode, type Capture, type ScenarioId,
 } from "./fixtures";
 
-export type PlaybackIntent = "auto" | "play" | "pause" | "inspect";
+export type PlaybackIntent = "play" | "pause" | "inspect";
 export type ExperienceState = {
   mode: AgentMode;
   scenario: ScenarioId;
@@ -30,7 +30,7 @@ export function initialExperience(mode: AgentMode = "voice", scenario: ScenarioI
   const fixture = getAgentScenario(scenario);
   return {
     mode: fixture.delivery ?? mode, scenario: fixture.id, elapsed: 0, playing: false, started: false,
-    intent: "auto", inView: false, tabVisible: true, reading: false,
+    intent: "pause", inView: false, tabVisible: true, reading: false,
     reducedMotion: false, cycles: 0,
   };
 }
@@ -45,7 +45,7 @@ export function experienceDuration(state: ExperienceState): number {
 
 function applyPlayback(state: ExperienceState): ExperienceState {
   const playing = state.inView && state.tabVisible && !state.reading && !state.reducedMotion
-    && state.intent !== "pause" && state.intent !== "inspect";
+    && state.intent === "play";
   return {
     ...state,
     playing,

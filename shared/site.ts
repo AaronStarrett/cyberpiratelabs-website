@@ -17,10 +17,10 @@ export const consultancyFaqs = [
   },
   {
     q: "Which industries can use the assessment?",
-    a: "We assess business workflows across industries, including professional services, retail, manufacturing, construction, trades and field service. We start by learning how your team works and what a change would need to achieve.",
+    a: "We assess business workflows across industries, including construction, trades, field service, professional services, retail and manufacturing. We start by learning how your team works and what a change would need to achieve.",
   },
   {
     q: "What if we want CPL to build a workflow?",
-    a: "We can quote a fixed-scope pilot with an agreed measure of success, testing, training and handoff. Afterward, you can run it yourself or arrange optional monthly support with agreed limits.",
+    a: "We can quote a fixed-price build in your environment with an agreed scope, success measure, testing, training and handoff. Afterward, you can run it yourself or arrange optional monthly support with agreed limits.",
   },
 ];

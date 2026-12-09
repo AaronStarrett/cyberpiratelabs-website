@@ -38,6 +38,7 @@ describe("focused solution demonstrations", () => {
   it.each(solutions)("$id reveals source details before the final summary, with no early next step", (solution) => {
     const scenario = getSolutionAgentScenario(solution.slug)!;
     let state = experienceReducer(initialExperience("voice", scenario.id), inView);
+    state = experienceReducer(state, { type: "play" });
     const beats = getAgentBeats(scenario.id, state.mode);
     expect(beats.length).toBeGreaterThanOrEqual(3);
     let previousKeys: string[] = [];
@@ -80,6 +81,7 @@ describe("focused solution demonstrations", () => {
     const first = getSolutionAgentScenario("after-hours-inquiry-capture")!;
     const next = getSolutionAgentScenario("employee-procedure-help-desk")!;
     let state = experienceReducer(initialExperience("voice", first.id), inView);
+    state = experienceReducer(state, { type: "play" });
     state = experienceReducer(state, { type: "finish" });
     state = experienceReducer(state, { type: "pause" });
     state = experienceReducer(state, { type: "scenario", scenario: next.id });
@@ -114,6 +116,7 @@ describe("focused solution demonstrations", () => {
     expect(scenario.solution!.result.find((field) => field.label === "Callback")?.value).toContain("555-0147");
     expect(scenario.solution!.next).toMatch(/no call is placed or connected/i);
     let state = experienceReducer(initialExperience("voice", scenario.id), inView);
+    state = experienceReducer(state, { type: "play" });
     const first = experienceSnapshot(state);
     expect(first.captures.find((field) => field.label === "Transfer step")?.value).toMatch(/unanswered/);
     expect(first.captures.some((field) => field.label === "Callback")).toBe(false);
@@ -130,6 +133,7 @@ describe("focused solution demonstrations", () => {
       "Project type", "Approximate size", "Location", "Timing", "Budget", "Contact information",
     ]);
     let quoted = experienceReducer(initialExperience("voice", quote.id), inView);
+    quoted = experienceReducer(quoted, { type: "play" });
     expect(experienceSnapshot(quoted).captures).toHaveLength(0);
     quoted = experienceReducer(quoted, { type: "tick", ms: getAgentBeats(quote.id, "voice")[0]!.duration });
     expect(experienceSnapshot(quoted).captures).toHaveLength(6);

@@ -7,3 +7,23 @@
 /* First visual refinement: readable sample caption, dark-stage focus, no-JS navigation. */
 .experience-section :focus-visible{outline-color:#bafbe2}.phone-tag{font-size:9px}.mini-title small{font-size:9px}.hero-result small{font-size:9px}.hero-result p{font-size:12px}.chat-next{font-size:9px}.hero-stage-disclosure{font-size:11px}
 @media(max-width:680px){.hero-stage{min-height:560px;height:560px;margin:25px -70px -140px}.hero-result{bottom:16px;right:10px}.hero-stage-disclosure{bottom:-18px;right:8px;font-size:16px}.stage-label{font-size:12px}.hero-strip{position:relative}}
+
+
+/* Keep the booking action within reach on every page. */
+.site-header { position: sticky; top: 0; background: #f1f7f4; }
+.header-inner { min-height: 82px; gap: clamp(12px, 2vw, 32px); }
+.header-inner .nav { margin-left: auto; }
+.header-inner > .nav-cta { flex: 0 0 auto; color: #052b4e; background: #98edda; border: 1px solid #5cae9d; white-space: nowrap; }
+.header-inner > .nav-cta:hover { background: #bdf5e7; }
+:target { scroll-margin-top: 98px; }
+@media (max-width: 900px) {
+  .header-inner { min-height: 72px; }
+  .menu-toggle { margin-left: auto; min-height: 42px; }
+  .header-inner .nav { top: 100%; max-height: calc(100dvh - 72px); overflow-y: auto; }
+  .header-inner > .nav-cta { padding: 10px 13px; font-size: 13px; }
+}
+@media (max-width: 570px) {
+  .header-inner { width: calc(100% - 28px); gap: 10px; }
+  .header-inner .brand > span { display: none; }
+  .header-inner .brand img { width: 48px; height: 48px; }
+}

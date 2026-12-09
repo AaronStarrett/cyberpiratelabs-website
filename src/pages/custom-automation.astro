@@ -1,12 +1,11 @@
 ---
 import IntroCallBooking from "../components/IntroCallBooking.astro";
 import Base from "../layouts/Base.astro";
-import ClosingCTA from "../components/ClosingCTA.astro";
 import { customAutomationSteps, customAutomationFaqs } from "../../shared/custom-automation";
 import { breadcrumbSchema, serviceSchema } from "../../shared/seo";
 import "../styles/solutions.css";
 import "../styles/custom-automation.css";
-const description = "Explore optional implementation, integrations and automation from CPL. Build work has its own scope and fee, separate from the paid AI & Workflow Assessment.";
+const description = "Commission a separately scoped, fixed-price build in your environment. CPL tests the agreed workflow with your team and hands over the tools and instructions.";
 const jsonLd = [
   serviceSchema({ name: "Implementation and automation", description, path: "/custom-automation/" }),
   breadcrumbSchema([{ name: "Services", path: "/solutions/" }, { name: "Implementation and automation", path: "/custom-automation/" }]),
@@ -19,17 +18,17 @@ const jsonLd = [
       <div class="custom-intro-grid">
         <div>
           <p class="eyebrow"><span class="signal-dot"></span>Implementation and automation</p>
-          <h1>Build the change<br /><span>you choose.</span></h1>
-          <p class="hero-summary">Start with a free intro call about the change you want to build. If you choose to hire CPL, we agree on the scope, fee and measure of success before development starts. Implementation is a separate engagement from the paid assessment.</p>
+          <h1>Put the workflow<br /><span>into your systems.</span></h1>
+          <p class="hero-summary">If you choose CPL to build a workflow, we agree on its scope, fixed price and acceptance checks first. We build in your environment using the tools and accounts you authorize. You can commission this separately from the assessment.</p>
           <div class="custom-offer-actions">
             <IntroCallBooking variant="button" />
-            <a class="text-link" href="#custom-process">See the process <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="/assessment/">See what the assessment includes <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <aside class="custom-path-card">
           <p class="eyebrow">Optional implementation</p>
           <h2>What your team gets</h2>
-          <p>Depending on the scope, you receive a tested workflow, integration, internal AI assistant or custom tool. We document the setup and agree who will run it, what training they need and how they can check the results.</p>
+          <p>Your team gets a tested workflow, integration or internal tool it can operate. Setup notes explain how to handle exceptions and who owns each handoff.</p>
         </aside>
       </div>
     </div>
@@ -47,7 +46,7 @@ const jsonLd = [
   </section>
   <section class="custom-process-section" id="custom-process">
     <div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow">How we work</p><h2>From scope<br /><span>to handoff.</span></h2></div><p>If you commission implementation, we agree what success looks like and test the change with the people who will use it.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">How we work</p><h2>From scope<br /><span>to handoff.</span></h2></div><p>Your team helps set the acceptance checks and tests real working conditions, including what happens when an input is missing or a connection fails.</p></div>
       <ol class="custom-process">{customAutomationSteps.map((step, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
     </div>
   </section>
@@ -57,5 +56,10 @@ const jsonLd = [
       <div class="faq-list">{customAutomationFaqs.map(faq => <details><summary>{faq.q}<span aria-hidden="true">+</span></summary><p>{faq.a}</p></details>)}</div>
     </div>
   </section>
-  <ClosingCTA title="Want to explore an independent assessment?" text="See how CPL reviews your workflows, ranks the opportunities and prepares a roadmap you can use on your own." href="/assessment/" label="Explore the assessment" />
+  <section class="solution-closing">
+    <div class="wrap">
+      <div><h2>What should the workflow do?</h2><p>Bring the problem to a free intro call. We’ll discuss the change you have in mind, the systems involved and how you would know it worked.</p></div>
+      <IntroCallBooking variant="button" />
+    </div>
+  </section>
 </Base>

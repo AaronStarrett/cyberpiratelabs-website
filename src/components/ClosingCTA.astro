@@ -1,11 +1,13 @@
 ---
-interface Props { title?: string; text?: string; href?: string; label?: string; eyebrow?: string; }
+import IntroCallBooking from "./IntroCallBooking.astro";
+interface Props { title?: string; text?: string; eyebrow?: string; }
 const {
   title = "Wondering what to improve first?",
   text = "Ask us about the paid AI & Workflow Assessment. You get a roadmap your team can use independently.",
-  href = "/consultation/",
-  label = "Ask about an assessment",
   eyebrow = "Contact Cyber Pirate Labs",
 } = Astro.props;
 ---
-<section class="closing"><div class="wrap closing-inner"><div><p class="eyebrow">{eyebrow}</p><h2>{title}</h2><p>{text}</p></div><a class="button light" href={href}>{label} <span aria-hidden="true">&nearr;</span></a></div><span class="closing-word" aria-hidden="true">LET'S TALK.</span></section>
+<section class="closing"><div class="wrap closing-inner"><div><p class="eyebrow">{eyebrow}</p><h2>{title}</h2><p>{text}</p></div><IntroCallBooking variant="button" /></div><span class="closing-word" aria-hidden="true">LET'S TALK.</span></section>
+<style>
+  .closing-inner :global(.button) { background: var(--mint); border-color: var(--mint); color: var(--navy); }
+</style>

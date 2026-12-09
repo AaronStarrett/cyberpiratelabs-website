@@ -1,4 +1,5 @@
 ---
+import IntroCallBooking from "./IntroCallBooking.astro";
 const path = Astro.url.pathname;
 ---
 <header class="site-header">
@@ -8,10 +9,11 @@ const path = Astro.url.pathname;
     <nav id="site-nav" class="nav" aria-label="Primary">
       <a href="/assessment/" aria-current={path === '/assessment/' ? 'page' : undefined}>Assessment</a>
       <a href="/solutions/" aria-current={path === '/solutions/' ? 'page' : undefined}>Services</a>
+      <a href="/#use-cases">Examples</a>
       <a href="/#about">About</a>
-      <a href="/solutions/#examples">Examples</a>
-      <a class="nav-cta" href="/consultation/" aria-current={path === '/consultation/' ? 'page' : undefined}>Talk to CPL <span aria-hidden="true">↗</span></a>
+      <a href="/ai-education/" aria-current={path === '/ai-education/' ? 'page' : undefined}>AI Education</a>
     </nav>
+    <IntroCallBooking variant="header" />
   </div>
 </header>
 <noscript><style>.menu-toggle{display:none!important}@media(max-width:900px){.header-inner{flex-wrap:wrap;padding-block:15px}.nav{display:flex;position:static;flex-wrap:wrap;border:0;box-shadow:none;padding:0;background:transparent;font-size:14px;gap:15px}.nav-cta{padding:8px 10px}}</style></noscript>

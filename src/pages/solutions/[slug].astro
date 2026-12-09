@@ -11,7 +11,7 @@ interface Props { solution: Solution; }
 const { solution } = Astro.props;
 const path = `/solutions/${solution.slug}/`;
 const jsonLd = breadcrumbSchema([
-  { name: "Workflow examples", path: "/solutions/#examples" },
+  { name: "Workflow Lab", path: "/#use-cases" },
   { name: solution.name, path },
 ]);
 ---

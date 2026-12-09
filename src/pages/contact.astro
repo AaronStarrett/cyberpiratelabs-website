@@ -3,18 +3,17 @@ import IntroCallBooking from "../components/IntroCallBooking.astro";
 import Base from "../layouts/Base.astro";
 import "../styles/custom-automation.css";
 ---
-<Base title="Contact Cyber Pirate Labs | AI & Automation Consulting" description="Ask about a standalone AI & Workflow Assessment, talk through a process or follow up on an existing project. Contact Cyber Pirate Labs by form or email.">
+<Base title="Contact Cyber Pirate Labs | Book a Free Intro Call" description="Arrange a free, 60-minute introductory call with Cyber Pirate Labs. Send a written inquiry or email CPL directly if you prefer.">
   <section class="page-intro">
     <div class="wrap narrow">
       <p class="eyebrow">Contact Cyber Pirate Labs</p>
-      <h1>Get in touch<br /><span>with CPL.</span></h1>
-      <p class="hero-summary">Interested in an AI &amp; Workflow Assessment? Tell us what you’d like to learn. You can also use the form for questions about implementation, training or an existing project.</p>
+      <h1>Book a free <span>intro call</span></h1>
+      <p class="hero-summary">Meet with us for 60 minutes on Google Meet to discuss your question, your workflow or the AI skills you’d like to build.</p>
       <div class="contact-path-links">
-        <a class="button" href="/consultation/">Send an inquiry <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/assessment/">Explore the assessment <span aria-hidden="true">↗</span></a>
+        <IntroCallBooking variant="button" />
+        <a class="text-link" href="/consultation/#inquiry-heading-title">Send an inquiry <span aria-hidden="true">↗</span></a>
       </div>
-      <IntroCallBooking />
-      <p>You can also reach us at <a class="text-link" href="mailto:astarrett@cyberpiratelabs.com">astarrett@cyberpiratelabs.com</a>.</p>
+      <p>Prefer email? Write to <a class="text-link" href="mailto:astarrett@cyberpiratelabs.com">astarrett@cyberpiratelabs.com</a>.</p>
     </div>
   </section>
 </Base>

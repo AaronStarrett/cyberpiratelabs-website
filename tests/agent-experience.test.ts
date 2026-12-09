@@ -7,6 +7,7 @@ import {
 import { createExperienceClock } from "../shared/agents/playback";
 
 const inView: ExperienceAction = { type: "visibility", inView: true, tabVisible: true };
+const play: ExperienceAction = { type: "play" };
 const run = (...actions: ExperienceAction[]): ExperienceState =>
   actions.reduce(experienceReducer, initialExperience());
 
@@ -28,13 +29,18 @@ function walkthrough() {
 }
 
 describe("visitor control and sample truth", () => {
-  it("waits offscreen, then begins with the inquiry immediately when meaningfully in view", () => {
+  it("waits for deliberate Play even when visible or returning to the page", () => {
     const initial = initialExperience();
     expect(initial.playing).toBe(false);
     expect(experienceReducer(initial, { type: "tick", ms: 60_000 })).toBe(initial);
     expect(experienceSnapshot(initial).captures).toEqual([]);
-    const started = experienceReducer(initial, inView);
-    expect(started).toMatchObject({ playing: true, elapsed: 0, intent: "auto", started: true });
+    const visible = experienceReducer(initial, inView);
+    expect(visible).toMatchObject({ playing: false, elapsed: 0, intent: "pause", started: false });
+    expect(experienceReducer(visible, { type: "tick", ms: 60_000 })).toBe(visible);
+    const switched = experienceReducer(visible, { type: "scenario", scenario: "cleaning" });
+    expect(experienceReducer(switched, inView).playing).toBe(false);
+    const started = experienceReducer(visible, play);
+    expect(started).toMatchObject({ playing: true, elapsed: 0, intent: "play", started: true });
     expect(experienceSnapshot(started).shown.map((item) => item.text)).toContain("A bathroom remodel at my home in Carmel.");
     expect(experienceSnapshot(started).captures.map((item) => item.value)).toEqual(["bathroom remodel", "Carmel"]);
   });
@@ -51,7 +57,7 @@ describe("visitor control and sample truth", () => {
   });
 
   it("reveals each customer detail at its story beat, without early contact data", () => {
-    const first = run(inView, { type: "tick", ms: 2499 });
+    const first = run(inView, play, { type: "tick", ms: 2499 });
     expect(experienceSnapshot(first).captures.map((item) => item.key)).toEqual(["service", "area"]);
     const project = experienceReducer(first, { type: "tick", ms: 1 });
     expect(experienceSnapshot(project).captures.find((item) => item.key === "details")?.value).toBe("full remodel, including the shower and vanity");
@@ -66,7 +72,7 @@ describe("visitor control and sample truth", () => {
   });
 
   it("manual pause survives repeated visibility notifications, hidden tabs, transcript toggles, and scenario changes", () => {
-    let paused = run(inView, { type: "tick", ms: 9500 }, { type: "pause" });
+    let paused = run(inView, play, { type: "tick", ms: 9500 }, { type: "pause" });
     const captures = experienceSnapshot(paused).captures;
     for (const action of [
       { type: "visibility", inView: false, tabVisible: true },
@@ -88,7 +94,7 @@ describe("visitor control and sample truth", () => {
   });
 
   it("changes mode and scenario promptly during playback without carrying contact data", () => {
-    const playing = run(inView, { type: "tick", ms: 11_000 });
+    const playing = run(inView, play, { type: "tick", ms: 11_000 });
     const changed = experienceReducer(experienceReducer(playing, { type: "scenario", scenario: "cleaning" }), { type: "mode", mode: "chat" });
     expect(changed).toMatchObject({ playing: true, elapsed: 0, cycles: 0, mode: "chat", scenario: "cleaning" });
     expect(experienceSnapshot(changed).shown).toHaveLength(2);
@@ -116,9 +122,9 @@ describe("visitor control and sample truth", () => {
   });
 
   it("transcript reading pauses the story and closing it preserves the visitor's playback preference", () => {
-    const auto = run(inView, { type: "tick", ms: 4300 });
-    const reading = experienceReducer(auto, { type: "transcript", open: true });
-    expect(reading).toMatchObject({ elapsed: 4300, reading: true, playing: false, intent: "auto" });
+    const playing = run(inView, play, { type: "tick", ms: 4300 });
+    const reading = experienceReducer(playing, { type: "transcript", open: true });
+    expect(reading).toMatchObject({ elapsed: 4300, reading: true, playing: false, intent: "play" });
     expect(experienceReducer(reading, { type: "tick", ms: 60_000 })).toBe(reading);
     expect(experienceReducer(reading, { type: "transcript", open: false })).toMatchObject({ elapsed: 4300, playing: true });
     const pausedReading = experienceReducer(experienceReducer(reading, { type: "pause" }), { type: "transcript", open: false });
@@ -144,7 +150,7 @@ describe("visitor control and sample truth", () => {
   });
 
   it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])("ignores invalid elapsed time %s", (ms) => {
-    const playing = run(inView);
+    const playing = run(inView, play);
     expect(experienceReducer(playing, { type: "tick", ms })).toBe(playing);
   });
 
@@ -193,6 +199,7 @@ describe("actual playback clock and lifecycle", () => {
   it("runs three complete cycles with a 2.5-second result hold and the same selected story", () => {
     const demo = walkthrough();
     demo.act(inView);
+    demo.act(play);
     demo.act({ type: "scenario", scenario: "cleaning" });
     demo.act({ type: "mode", mode: "chat" });
     for (let cycle = 0; cycle < 3; cycle += 1) {
@@ -222,6 +229,7 @@ describe("actual playback clock and lifecycle", () => {
   ] as ExperienceAction[])("freezes during a long environment pause and resumes without catch-up (%j)", (hidden) => {
     const demo = walkthrough();
     demo.act(inView);
+    demo.act(play);
     vi.advanceTimersByTime(4300);
     demo.act(hidden);
     const frozen = demo.snapshot;
@@ -239,6 +247,7 @@ describe("actual playback clock and lifecycle", () => {
   it("manual pause and result inspection stop timers for as long as the visitor needs", () => {
     const demo = walkthrough();
     demo.act(inView);
+    demo.act(play);
     vi.advanceTimersByTime(6200);
     demo.act({ type: "pause" });
     vi.advanceTimersByTime(120_000);
@@ -260,6 +269,7 @@ describe("actual playback clock and lifecycle", () => {
   it("transcript reading stops timers and resumes from the saved point", () => {
     const demo = walkthrough();
     demo.act(inView);
+    demo.act(play);
     vi.advanceTimersByTime(3100);
     demo.act({ type: "transcript", open: true });
     vi.advanceTimersByTime(60_000);
@@ -273,6 +283,9 @@ describe("actual playback clock and lifecycle", () => {
 
   it("maintains only one clock after repeated observer events and rejects restart after disposal", () => {
     const demo = walkthrough();
+    demo.act(inView);
+    expect(vi.getTimerCount()).toBe(0);
+    demo.act(play);
     for (let repeat = 0; repeat < 20; repeat += 1) demo.act(inView);
     expect(vi.getTimerCount()).toBe(1);
     vi.advanceTimersByTime(1000);

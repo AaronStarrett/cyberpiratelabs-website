@@ -10,7 +10,7 @@ import { businessProblems } from "../../shared/solution-selection";
       <button type="button" data-problem="all" aria-pressed="true" aria-controls="solution-results">All examples <span>10</span></button>
       {businessProblems.map(problem => <button type="button" data-problem={problem.id} data-matches={problem.solutions.join(',')} aria-pressed="false" aria-controls="solution-results">{problem.label}<span aria-hidden="true">↗</span></button>)}
     </div>
-    <div class="finder-next"><p id="solution-match-status" role="status" aria-live="polite">Explore all workflow examples below.</p><a id="solution-match-next" class="text-link" href="/solutions/#examples">Browse workflow examples ↗</a></div>
+    <div class="finder-next"><p id="solution-match-status" role="status" aria-live="polite">Explore all workflow examples below.</p><a id="solution-match-next" class="text-link" href="/#use-cases">Visit the Workflow Lab ↗</a></div>
     <div id="solution-results" class="home-solution-grid">
       {solutions.map(solution => <div class="home-solution" data-solution-id={solution.id} data-demo-href={demoRequestHref({solution:solution.slug})} data-solution-name={solution.name}><SolutionCard solution={solution} compact /></div>)}
     </div>
@@ -32,8 +32,8 @@ import { businessProblems } from "../../shared/solution-selection";
       const shown = cards.filter(card => !card.hidden);
       if (status) status.textContent = all ? 'Explore all workflow examples below.' : `${shown.length} ${shown.length === 1 ? 'example illustrates' : 'examples illustrate'} this problem. Open a sample to follow the steps.`;
       if (next) {
-        next.href = all ? '/solutions/#examples' : shown[0]?.dataset.demoHref ?? '/demo/';
-        next.textContent = all ? 'Browse workflow examples ↗' : `Talk about your workflow ↗`;
+        next.href = all ? '/#use-cases' : shown[0]?.dataset.demoHref ?? '/demo/';
+        next.textContent = all ? 'Visit the Workflow Lab ↗' : `Send a question about this example ↗`;
       }
     });
   }

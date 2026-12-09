@@ -1,4 +1,6 @@
 ---
+import { consultancyServices } from "../../shared/consultancy";
+
 interface Props {
   sourcePath: string;
   showLead?: boolean;
@@ -12,9 +14,9 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 ---
 <div class="inquiry-card">
   <div class="inquiry-heading">
-    <h2 id="inquiry-heading-title" tabindex="-1">{isCustom ? "Your inquiry" : "Your example inquiry"}</h2>
+    <h2 id="inquiry-heading-title" tabindex="-1">{isCustom ? "Rather write first?" : "Your example inquiry"}</h2>
   </div>
-  {showLead && <p id="inquiry-lead" class="inquiry-lead">Give us your name, email and business so we can follow up. The other details are optional.</p>}
+  {showLead && <p id="inquiry-lead" class="inquiry-lead">Tell us how to reach you and which service you’re considering.</p>}
   {!siteKey && <p class="status verification-notice" role="status">The verification check is unavailable right now. Please use the email option below.</p>}
   <form id="inquiry" class="form" method="post" action="/api/inquiries" novalidate data-turnstile-site-key={siteKey}>
     <p id="selected-solution" class="status form-field-wide" hidden></p>
@@ -34,8 +36,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       <p id="email-error" class="error" hidden></p>
     </div>
     <div class="form-field form-field-wide">
-      <label for="inquiry-company">Business / company <span class="required-label">Required</span></label>
-      <input id="inquiry-company" name="company" autocomplete="organization" required maxlength="160" aria-describedby="company-error" />
+      <label for="inquiry-interest">Which service interests you? <span class="optional-label">Optional</span></label>
+      <select id="inquiry-interest" name="interest" aria-describedby="interest-error">
+        <option value="not-sure">Not sure yet</option>
+        {consultancyServices.map(service => <option value={service.id}>{service.name}</option>)}
+      </select>
+      <p id="interest-error" class="error" hidden></p>
+    </div>
+    <div class="form-field form-field-wide">
+      <label for="inquiry-company">Business / organization <span id="company-requirement" class="optional-label">Optional</span></label>
+      <input id="inquiry-company" name="company" autocomplete="organization" maxlength="160" aria-describedby="company-error" />
       <p id="company-error" class="error" hidden></p>
     </div>
     <div class="form-field">
@@ -48,16 +58,6 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       <input id="inquiry-website" name="currentTools" type="url" autocomplete="url" inputmode="url" maxlength="300" placeholder="https://example.com" aria-describedby="website-error" />
       <p id="website-error" class="error" hidden></p>
     </div>
-    <div class="form-field form-field-wide" hidden={isCustom}>
-      <label for="inquiry-interest">Which example interests you? <span class="optional-label">Optional</span></label>
-      <select id="inquiry-interest" name="interest" aria-describedby="interest-error">
-        <option value="not-sure">Not sure yet</option>
-        <option value="voice">Voice workflow</option>
-        <option value="chat">Chat workflow</option>
-        <option value="both">Voice and chat workflows</option>
-      </select>
-      <p id="interest-error" class="error" hidden></p>
-    </div>
     <div class="form-field form-field-wide">
       <label for="inquiry-problem">What would you like to ask? <span class="optional-label">Optional</span></label>
       <textarea id="inquiry-problem" name="workflowProblem" maxlength="2000" aria-describedby="workflow-hint workflow-error" placeholder={isCustom ? "Ask about the assessment, a workflow or something else." : "How does this example relate to your work?"}></textarea>
@@ -65,6 +65,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       <p id="workflow-error" class="error" hidden></p>
     </div>
     <input type="hidden" name="sourcePath" value={sourcePath} />
+    <input type="hidden" id="form-kind" name="formKind" value="consulting" />
     <input type="hidden" name="submissionId" id="submissionId" value="" />
     <div id="inquiry-turnstile" class="form-field-wide"></div>
     <p id="turnstile-error" class="error form-field-wide" hidden></p>
@@ -76,7 +77,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 </div>
 
 <script>
-  import { AGENT_INTERESTS, validateInquiry, type FieldErrors } from "../../shared/inquiry/validate";
+  import { AGENT_INTERESTS, interestLabel, validateInquiry, type FieldErrors } from "../../shared/inquiry/validate";
   import { demoSelection } from "../../shared/solution-selection";
 
   const form = document.querySelector<HTMLFormElement>("#inquiry");
@@ -86,19 +87,40 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
     const button = form.querySelector<HTMLButtonElement>("#submit-inquiry");
     const interest = form.querySelector<HTMLSelectElement>("#inquiry-interest");
     const params = new URLSearchParams(window.location.search);
-    const interestValue = params.get("interest") ?? "";
-    if (interest && (AGENT_INTERESTS as readonly string[]).includes(interestValue)) interest.value = interestValue;
     const selection = demoSelection(params);
+    const interestValue = selection?.interest ?? params.get("interest");
+    if (interest && interestValue) {
+      // Previously published links may select a voice or chat example.
+      const legacyInterest = AGENT_INTERESTS.find(value => value === interestValue);
+      if (legacyInterest && legacyInterest !== "not-sure") interest.add(new Option(interestLabel(legacyInterest), legacyInterest));
+      if (Array.from(interest.options).some(option => option.value === interestValue)) interest.value = interestValue;
+    }
+    const company = form.querySelector<HTMLInputElement>('#inquiry-company');
+    const companyRequirement = form.querySelector<HTMLElement>('#company-requirement');
+    const formKind = form.querySelector<HTMLInputElement>('#form-kind');
+    const syncInterest = () => {
+      if (!interest || !company || !companyRequirement || !formKind) return;
+      const legacyDemo = AGENT_INTERESTS.some(value => value !== "not-sure" && value === interest.value);
+      formKind.disabled = legacyDemo;
+      company.required = legacyDemo;
+      companyRequirement.className = company.required ? "required-label" : "optional-label";
+      companyRequirement.textContent = company.required ? "Required" : "Optional";
+      if (!company.required && !company.value.trim()) {
+        company.removeAttribute("aria-invalid");
+        const error = form.querySelector<HTMLElement>('#company-error');
+        if (error) error.hidden = true;
+      }
+    };
+    syncInterest();
+    interest?.addEventListener("change", syncInterest);
     if (selection) {
       if ("requestKind" in selection && selection.requestKind === "custom") {
         const title = document.querySelector('#inquiry-heading-title');
         if (title) title.textContent = "Your inquiry";
         if (button) button.textContent = "Send inquiry";
-        if (interest?.parentElement) interest.parentElement.hidden = true;
       }
       const problem = form.querySelector<HTMLTextAreaElement>('#inquiry-problem');
       if (problem && problem.value === problem.defaultValue) problem.value = selection.context;
-      if (interest) interest.value = selection.interest;
       const selected = form.querySelector<HTMLElement>('#selected-solution');
       if (selected) { selected.hidden = false; selected.textContent = `Your selected request: ${selection.name}. Add your business context below.`; }
     }

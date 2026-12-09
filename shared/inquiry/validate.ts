@@ -1,3 +1,5 @@
+import { consultancyServices } from "../consultancy";
+
 export const SERVICE_CATEGORIES = [
   "inspection-assessment",
   "field-service",
@@ -8,12 +10,13 @@ export const SERVICE_CATEGORIES = [
 export const TEAM_SIZES = ["1-5", "6-20", "21-50", "51+", "unspecified"] as const;
 
 export const AGENT_INTERESTS = ["voice", "chat", "both", "not-sure"] as const;
+export const CONSULTING_INTERESTS = consultancyServices.map(service => service.id);
 
 export const INTERESTS = [
   ...AGENT_INTERESTS,
+  ...CONSULTING_INTERESTS,
   "demonstration",
   "early-access",
-  "implementation",
   "partnership",
 ] as const;
 
@@ -26,11 +29,11 @@ const SERVICE_LABELS: Record<(typeof SERVICE_CATEGORIES)[number], string> = {
   other: "Other service work",
 };
 
-const INTEREST_LABELS: Record<(typeof INTERESTS)[number], string> = {
+const LEGACY_INTEREST_LABELS: Partial<Record<(typeof INTERESTS)[number], string>> = {
   voice: "CPL AI Voice Agents",
   chat: "CPL AI Chat Agents",
   both: "CPL AI Voice + Chat Agents",
-  "not-sure": "CPL demo — exploring the fit",
+  "not-sure": "Not sure yet",
   demonstration: "Demonstration",
   "early-access": "Early access",
   implementation: "Implementation discussion",
@@ -80,7 +83,7 @@ export function serviceLabel(value: ServiceCategory): string {
 }
 
 export function interestLabel(value: Interest): string {
-  return INTEREST_LABELS[value];
+  return consultancyServices.find(service => service.id === value)?.name ?? LEGACY_INTEREST_LABELS[value] ?? value;
 }
 
 export function scenarioLabel(value: ScenarioInterest): string {
@@ -120,17 +123,20 @@ export function validateInquiry(raw: Record<string, unknown>): {
   const email = clean(raw.email).toLowerCase();
   const interestRaw = clean(raw.interest);
   const isAgentRequest = (AGENT_INTERESTS as readonly string[]).includes(interestRaw);
+  const isService = CONSULTING_INTERESTS.some(id => id === interestRaw);
+  const consultingForm = raw.formKind === "consulting";
+  if (consultingForm && !isService && interestRaw !== "not-sure") errors.interest = "Choose a consulting service or Not sure yet.";
+  // An unmarked implementation ID has the older API's tools and required-description contract.
+  const isConsultingRequest = consultingForm || (isService && interestRaw !== "implementation");
+  const usesContactFields = isConsultingRequest || isAgentRequest;
   const company = optional(clean(raw.company), LIMITS.company, "company", errors);
-  if (isAgentRequest && !clean(raw.company)) errors.company = "Enter your business or company name.";
+  if (!consultingForm && isAgentRequest && !clean(raw.company)) errors.company = "Enter your business or company name.";
   if (company && /[\r\n]/.test(company)) errors.company = "Use a single line for your company.";
   const phoneRaw = clean(raw.phone);
   const tools = optional(clean(raw.currentTools ?? raw.current_tools), LIMITS.tools, "currentTools", errors);
-  // New agent-demo requests use the existing payload and database columns.
-  // Legacy API requests keep their original required-description contract.
   const workflowInput = clean(raw.workflowProblem ?? raw.workflow_problem);
-  const workflow = isAgentRequest && !workflowInput
-    ? "CPL demo requested. Additional details were not provided."
-    : workflowInput;
+  const defaultQuestion = isConsultingRequest ? "Website inquiry. No additional question provided." : "CPL demo requested. Additional details were not provided.";
+  const workflow = usesContactFields && !workflowInput ? defaultQuestion : workflowInput;
   const sourcePath = optional(clean(raw.sourcePath ?? raw.source_path), LIMITS.sourcePath, "sourcePath", errors);
   const honeypot = clean(raw.cpl_leave_blank ?? raw.honeypot);
   const submissionRaw = clean(raw.submissionId ?? raw.submission_id);
@@ -188,7 +194,7 @@ export function validateInquiry(raw: Record<string, unknown>): {
     }
   }
 
-  if (isAgentRequest && tools) {
+  if (usesContactFields && tools) {
     try {
       const website = new URL(tools);
       if (!["http:", "https:"].includes(website.protocol) || !website.hostname || website.username || website.password) {
@@ -201,7 +207,7 @@ export function validateInquiry(raw: Record<string, unknown>): {
 
   if (!workflow) errors.workflowProblem = "Describe where work gets stuck.";
   else if (CONTROL.test(workflow)) errors.workflowProblem = "Remove hidden control characters.";
-  else if (!isAgentRequest && workflow.length < LIMITS.workflowMin) {
+  else if (!usesContactFields && workflow.length < LIMITS.workflowMin) {
     errors.workflowProblem = `Use at least ${LIMITS.workflowMin} characters so the workflow is clear.`;
   } else if (workflow.length > LIMITS.workflowMax) {
     errors.workflowProblem = `Use ${LIMITS.workflowMax} characters or fewer.`;

@@ -4,7 +4,7 @@ import { assessmentName } from "../../shared/consultancy";
 import Base from "../layouts/Base.astro";
 import { organizationSchema, serviceSchema } from "../../shared/seo";
 
-const description = "A standalone paid assessment of your workflows, tools and data. Get a prioritized roadmap of what to automate, what needs human review and what to fix first.";
+const description = "Keep a written assessment of your workflows, tools and data. See what you can automate today, what needs preparation and where a person should make the decision.";
 const schema = serviceSchema({ name: assessmentName, description, path: "/assessment/", serviceType: "AI strategy and advisory" });
 ---
 <Base title={`${assessmentName} | Cyber Pirate Labs`} description={description} jsonLd={[organizationSchema(), schema]}>
@@ -13,19 +13,19 @@ const schema = serviceSchema({ name: assessmentName, description, path: "/assess
       <div>
         <p class="eyebrow"><span class="signal-dot"></span>Paid advisory service</p>
         <h1>AI &amp; Workflow<br /><span>Assessment</span></h1>
-        <p class="hero-summary">Start with a free intro call about the work you want to improve. If you choose a paid assessment, we trace the work with your team and deliver a prioritized roadmap you can put into practice yourself.</p>
+        <p class="hero-summary">Decide where to invest before buying a tool or commissioning a build. If you choose a paid assessment after the free intro call, you get a written report and a prioritized roadmap to keep.</p>
         <div class="hero-actions">
           <IntroCallBooking variant="button" />
-          <a class="text-link" href="#sample-roadmap">See a sample roadmap <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#scope-title">See what the assessment includes <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <aside class="map-sheet" aria-labelledby="map-title">
-        <p class="eyebrow">Illustrative process map</p>
-        <h2 id="map-title">A purchase request</h2>
+        <p class="eyebrow">How the assessment works</p>
+        <h2 id="map-title">Map → Rank → Roadmap</h2>
         <ol>
-          <li><strong>Request form</strong><span>A buyer enters the vendor, amount and department.</span></li>
-          <li><strong>Approval inbox</strong><span>Finance chases missing details and reviews exceptions.</span></li>
-          <li><strong>Accounting system</strong><span>A coordinator re-enters the approved request.</span></li>
+          <li><strong>Map the workflow.</strong><span>Follow a request through the people, tools and records it touches.</span></li>
+          <li><strong>Rank the opportunities.</strong><span>Weigh likely benefit against effort, data readiness and risk.</span></li>
+          <li><strong>Write the roadmap.</strong><span>Set out what to change first, who needs to act and how to measure it.</span></li>
         </ol>
       </aside>
     </div>
@@ -34,7 +34,7 @@ const schema = serviceSchema({ name: assessmentName, description, path: "/assess
   <section class="wrap assessment-scope" aria-labelledby="scope-title">
     <div>
       <p class="eyebrow">What you receive</p>
-      <h2 id="scope-title">A map of the work.<br /><span>A plan you can use.</span></h2>
+      <h2 id="scope-title">Inside your<br /><span>assessment report.</span></h2>
     </div>
     <dl class="scope-list">
       <div><dt>Workflow and tool map</dt><dd>We document who does each step, which tools they use, where information changes hands, and where people wait, retype or redo work.</dd></div>
@@ -45,13 +45,13 @@ const schema = serviceSchema({ name: assessmentName, description, path: "/assess
 
   <section id="sample-roadmap" class="roadmap-section" aria-labelledby="roadmap-title">
     <div class="wrap">
-      <p class="eyebrow">Illustrative roadmap excerpt</p>
-      <h2 id="roadmap-title">What could change for <span>purchase requests?</span></h2>
-      <p class="roadmap-intro">For the fictional workflow above, the recommendations would look different at each step.</p>
+      <p class="eyebrow">Fictional report excerpt</p>
+      <h2 id="roadmap-title">A distributor’s <span>short-shipment requests.</span></h2>
+      <p class="roadmap-intro">Imagine a supplier whose inbox receives “two cartons missing” without an order number. Three parts of the same workflow lead to different recommendations.</p>
       <dl class="decision-list">
-        <div><dt>Automate now</dt><dd>Check the amount and department on the request form before it goes to finance. Count how often a request comes back for missing details.</dd></div>
-        <div><dt>Keep human approval</dt><dd>Finance decides whether an exception to a spending limit is justified. A tool can flag the exception and gather the supporting information.</dd></div>
-        <div><dt>Fix this first</dt><dd>The same vendor has two IDs in the accounting system. Assign an owner to reconcile the records and confirm access before connecting the form to that system.</dd></div>
+        <div><dt>Automate now (current setup)</dt><dd>Require the order number and quantities on the existing request form. It already supports required fields, so staff can receive a complete request without chasing those details.</dd></div>
+        <div><dt>Automate after data or IT changes</dt><dd>Match each claim to the packing record once the warehouse and order system share an item ID. Today, the same item has different codes and a match could point to the wrong shipment.</dd></div>
+        <div><dt>Keep manual / not feasible</dt><dd>Leave the replacement decision with the account lead. Contract exceptions and customer agreements are missing from the packing record, so the quantities alone cannot establish what the supplier owes.</dd></div>
       </dl>
     </div>
   </section>
@@ -59,12 +59,11 @@ const schema = serviceSchema({ name: assessmentName, description, path: "/assess
   <section class="wrap assessment-next">
     <div>
       <h2>What happens after the assessment?</h2>
-      <p>Use the roadmap with your own team or a partner you choose. If you want CPL to build, integrate or automate any part of it, we agree on a separate scope and fee. Training, ongoing support and phased transformation are also available.</p>
-      <a class="text-link" href="/solutions/">Explore CPL services <span aria-hidden="true">↗</span></a>
+      <p>The report is yours. Use it with your own team, share it with another provider or set it aside until the timing is right. If you ask CPL to implement a recommendation, we quote a separate fixed-price build in your environment. Ongoing support has its own scope.</p>
     </div>
     <div class="assessment-inquiry">
       <h3>Discuss your assessment</h3>
-      <p>Bring one workflow to the free intro call. We’ll discuss who does the work and what you want to learn, then agree on scope and fee if you decide to commission the assessment.</p>
+      <p>Bring one task and tell us where it stalls. If an assessment would help, we’ll agree on the workflows, report and fee before you decide.</p>
       <IntroCallBooking variant="button" />
     </div>
   </section>
