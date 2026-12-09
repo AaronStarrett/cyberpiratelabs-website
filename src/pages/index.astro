@@ -1,4 +1,5 @@
 ---
+import IntroCallBooking from "../components/IntroCallBooking.astro";
 import Base from "../layouts/Base.astro";
 import AutomationStage from "../components/AutomationStage.astro";
 import { assessmentName, consultancyServices } from "../../shared/consultancy";
@@ -26,9 +27,9 @@ const industryExamples = [
           <p class="eyebrow"><span class="signal-dot"></span>Hands-on AI and automation consultancy</p>
           <h1>What’s worth<br /><span>automating?</span></h1>
           <p class="automation-lead">We help teams across industries decide where AI or simpler automation fits, from checking purchase orders and onboarding clients to preparing jobsite reports.</p>
-          <p class="automation-hero-summary">Start with a paid AI &amp; Workflow Assessment. You get a prioritized roadmap you can implement with your own team, another provider or CPL.</p>
+          <p class="automation-hero-summary">All six CPL services start with a free intro call. Tell us what you want to improve or learn. If you choose to move forward, we agree on scope and price before paid work begins.</p>
           <div class="automation-actions">
-            <a class="button" href="/consultation/">Discuss an assessment <span aria-hidden="true">↗</span></a>
+            <IntroCallBooking variant="button" />
             <a class="text-link" href="/assessment/">See the assessment <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -39,7 +40,7 @@ const industryExamples = [
     <section id="how-it-works" class="automation-process assessment-overview" aria-labelledby="assessment-heading">
       <div class="wrap">
         <div class="automation-section-heading">
-          <div><p class="eyebrow">How it works</p><h2 id="assessment-heading">{assessmentName}</h2></div>
+          <div><p class="eyebrow">If you choose a paid assessment</p><h2 id="assessment-heading">{assessmentName}</h2></div>
           <a class="text-link" href="/assessment/">View the assessment and sample roadmap <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="automation-process-list">
@@ -109,8 +110,8 @@ const industryExamples = [
 
     <section class="automation-closing">
       <div class="wrap">
-        <div><h2>What is your team<br /><span>doing twice?</span></h2><p>Tell us who does the work and where it slows down. We’ll discuss which workflows to include in an assessment.</p></div>
-        <a class="button" href="/consultation/">Discuss an assessment <span aria-hidden="true">↗</span></a>
+        <div><h2>What is your team<br /><span>doing twice?</span></h2><p>Bring one example to your free intro call. We’ll talk through where the work slows down and what a useful next step could be.</p></div>
+        <IntroCallBooking variant="button" />
       </div>
     </section>
   </div>

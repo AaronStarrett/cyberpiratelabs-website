@@ -34,10 +34,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       <p id="email-error" class="error" hidden></p>
     </div>
     <div class="form-field form-field-wide">
-      <label for="inquiry-company">
-        <span data-training-label="Organization">Business / company</span>
-        <span data-training-label="Optional" class="required-label">Required</span>
-      </label>
+      <label for="inquiry-company">Business / company <span class="required-label">Required</span></label>
       <input id="inquiry-company" name="company" autocomplete="organization" required maxlength="160" aria-describedby="company-error" />
       <p id="company-error" class="error" hidden></p>
     </div>
@@ -92,29 +89,6 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
     const interestValue = params.get("interest") ?? "";
     if (interest && (AGENT_INTERESTS as readonly string[]).includes(interestValue)) interest.value = interestValue;
     const selection = demoSelection(params);
-    const trainingInquiry = !selection && window.location.pathname === "/consultation/" && params.get("topic") === "ai-training";
-    const trainingSubject = "Inquiry about AI training.";
-    if (trainingInquiry) {
-      document.title = "Ask About AI Training | Cyber Pirate Labs";
-      document.querySelectorAll<HTMLElement>('[data-inquiry-topic]').forEach(el => {
-        el.hidden = el.dataset.inquiryTopic !== "ai-training";
-      });
-      const title = document.querySelector('#inquiry-heading-title');
-      const lead = document.querySelector('#inquiry-lead');
-      const company = form.querySelector<HTMLInputElement>('#inquiry-company');
-      const question = form.querySelector<HTMLTextAreaElement>('#inquiry-problem');
-      if (title) title.textContent = "Your AI training inquiry";
-      if (lead) lead.textContent = "Ask about 1:1 coaching for yourself, a group class or a private company workshop. We’ll follow up by email.";
-      if (company) company.required = false;
-      form.querySelectorAll<HTMLElement>('[data-training-label]').forEach(el => {
-        el.textContent = el.getAttribute('data-training-label');
-        if (el.classList.contains('required-label')) el.classList.replace('required-label', 'optional-label');
-      });
-      if (question) {
-        question.placeholder = "Which format interests you, and what tool or task would you like to practice?";
-        question.maxLength -= trainingSubject.length + 2;
-      }
-    }
     if (selection) {
       if ("requestKind" in selection && selection.requestKind === "custom") {
         const title = document.querySelector('#inquiry-heading-title');
@@ -231,10 +205,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       event.preventDefault();
       if (submitting || confirmed || !button || !status || !submission) return;
       const raw = Object.fromEntries(new FormData(form).entries());
-      if (trainingInquiry) {
-        delete raw.interest;
-        raw.workflowProblem = [trainingSubject, String(raw.workflowProblem).trim()].filter(Boolean).join("\n\n");
-      } else if (raw.sourcePath === "/consultation/" && !String(raw.workflowProblem).trim()) {
+      if (raw.sourcePath === "/consultation/" && !String(raw.workflowProblem).trim()) {
         raw.workflowProblem = "Website inquiry. No additional question provided.";
       }
       const validated = validateInquiry(raw);

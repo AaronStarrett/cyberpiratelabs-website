@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import IntroCallBooking from "../components/IntroCallBooking.astro";
 import { breadcrumbSchema, organizationSchema, serviceSchema } from "../../shared/seo";
 import "../styles/solutions.css";
 import "../styles/custom-automation.css";
@@ -20,8 +21,11 @@ const jsonLd = [
         <div>
           <h1>AI <span>Education</span></h1>
           <p class="hero-summary">Get more from the AI tools you already use. Practice asking for what you need, checking the answer against a source and deciding what information is safe to share.</p>
+          <p class="education-call">Start with a free intro call. Tell Aaron what you’d like to learn and he’ll explain the options. If you choose a class, you’ll arrange the format, price and date afterward.</p>
           <div class="custom-offer-actions">
-            <a class="button" href="/consultation/?topic=ai-training#inquiry-heading-title">Ask about AI training <span aria-hidden="true">↗</span></a>
+            <IntroCallBooking variant="button">
+              <a class="text-link" href="/contact/">Prefer to write? Contact CPL <span aria-hidden="true">↗</span></a>
+            </IntroCallBooking>
           </div>
         </div>
         <aside class="custom-path-card" aria-labelledby="exercise-title">
@@ -57,6 +61,7 @@ const jsonLd = [
   </section>
 </Base>
 <style>
+  .education-call { max-width: 58ch; margin-top: 16px; color: var(--muted); line-height: 1.65; }
   .education-formats { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px clamp(32px, 7vw, 95px); align-items: start; padding-block: clamp(42px, 6vw, 84px); }
   .education-formats h2 { font-size: clamp(32px, 3.5vw, 48px); }
   .education-formats p, dd { max-width: 58ch; margin: 14px 0 0; color: var(--muted); line-height: 1.65; }

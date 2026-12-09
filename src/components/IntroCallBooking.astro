@@ -1,9 +1,24 @@
 ---
 import { introCallBookingUrl } from "../../shared/intro-call-booking";
 
+interface Props {
+  variant?: "note" | "button";
+}
+const { variant = "note" } = Astro.props;
 const href = introCallBookingUrl(import.meta.env.PUBLIC_INTRO_CALL_BOOKING_URL);
 ---
-{href && (
+{variant === "button" ? (
+  href ? (
+    <>
+      <a class="button" href={href} target="_blank" rel="noopener noreferrer" aria-description="Free 60-minute Google Meet call. Opens in a new tab.">
+        Book a free intro call <span aria-hidden="true">↗</span>
+      </a>
+      <slot />
+    </>
+  ) : (
+    <a class="button" href="/contact/">Contact CPL <span aria-hidden="true">↗</span></a>
+  )
+) : href && (
   <aside class="custom-form-note" aria-label="Schedule an intro call">
     <a class="text-link" href={href} target="_blank" rel="noopener noreferrer" aria-describedby="intro-call-detail">
       Book a free intro call <span aria-hidden="true">↗</span>

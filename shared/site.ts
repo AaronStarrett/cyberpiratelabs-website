@@ -1,7 +1,7 @@
 export const consultancyFaqs = [
   {
-    q: "What should we bring to the first conversation?",
-    a: "Bring a task that takes too long, such as matching order details or preparing a client file. Tell us who does it, which tools they use and what a useful result would look like.",
+    q: "What should we bring to the free intro call?",
+    a: "Bring a task that takes too long or an AI tool you’d like to learn. Tell us what you do today and what a useful result would look like. The call helps us decide together whether a paid service fits.",
   },
   {
     q: "What do we get from the paid assessment?",

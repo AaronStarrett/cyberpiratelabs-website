@@ -1,4 +1,5 @@
 ---
+import IntroCallBooking from "../components/IntroCallBooking.astro";
 import Base from "../layouts/Base.astro";
 import ClosingCTA from "../components/ClosingCTA.astro";
 import { customAutomationSteps, customAutomationFaqs } from "../../shared/custom-automation";
@@ -19,9 +20,9 @@ const jsonLd = [
         <div>
           <p class="eyebrow"><span class="signal-dot"></span>Implementation and automation</p>
           <h1>Build the change<br /><span>you choose.</span></h1>
-          <p class="hero-summary">The paid AI &amp; Workflow Assessment ends with a roadmap you can use yourself or take to another provider. If you’d like CPL to build a recommendation, we agree on a separate scope, fee and measure of success before development starts.</p>
+          <p class="hero-summary">Start with a free intro call about the change you want to build. If you choose to hire CPL, we agree on the scope, fee and measure of success before development starts. Implementation is a separate engagement from the paid assessment.</p>
           <div class="custom-offer-actions">
-            <a class="button" href="/consultation/">Discuss implementation <span aria-hidden="true">↗</span></a>
+            <IntroCallBooking variant="button" />
             <a class="text-link" href="#custom-process">See the process <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -56,5 +57,5 @@ const jsonLd = [
       <div class="faq-list">{customAutomationFaqs.map(faq => <details><summary>{faq.q}<span aria-hidden="true">+</span></summary><p>{faq.a}</p></details>)}</div>
     </div>
   </section>
-  <ClosingCTA title="Prefer to start with an independent assessment?" text="See how CPL reviews your workflows, ranks the opportunities and prepares a roadmap you can use on your own." href="/assessment/" label="Explore the assessment" />
+  <ClosingCTA title="Want to explore an independent assessment?" text="See how CPL reviews your workflows, ranks the opportunities and prepares a roadmap you can use on your own." href="/assessment/" label="Explore the assessment" />
 </Base>

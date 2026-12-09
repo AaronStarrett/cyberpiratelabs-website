@@ -1,4 +1,5 @@
 ---
+import IntroCallBooking from "../../components/IntroCallBooking.astro";
 import Base from "../../layouts/Base.astro";
 import HomeServiceTiles from "../../components/HomeServiceTiles.astro";
 import { assessmentName, consultancyServices } from "../../../shared/consultancy";
@@ -30,9 +31,9 @@ const serviceDescriptions = consultancyServices.map(service => {
       <div class="solutions-hub-heading">
         <h1>AI and automation<br /><span>for your operations.</span></h1>
         <div>
-          <p>Our paid AI &amp; Workflow Assessment helps you decide where to invest. You can use the roadmap with your own team or another provider. If you want CPL to build a fix, we scope and price implementation separately.</p>
+          <p>Every CPL service starts with a free intro call, whether you need an assessment, help with a workflow or AI education. If you decide to proceed, we agree on the work and the fee before the paid engagement begins.</p>
           <div class="hub-actions">
-            <a class="button" href="/consultation/">Discuss an assessment <span aria-hidden="true">↗</span></a>
+            <IntroCallBooking variant="button" />
             <a class="text-link" href="/ai-education/">Explore AI Education <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -65,10 +66,10 @@ const serviceDescriptions = consultancyServices.map(service => {
     <div class="wrap">
       <div>
         <p class="eyebrow">Getting started</p>
-        <h2>Bring us one workflow.</h2>
-        <p>Tell us where your team loses time and what a better result would look like. We’ll discuss which workflows the assessment should cover and agree its scope and fee before work begins.</p>
+        <h2>What would you like to work on?</h2>
+        <p>Bring a task that takes too long, a handoff you want to improve or an AI tool you want to learn. We’ll use the intro call to discuss what would help.</p>
       </div>
-      <a class="button" href="/consultation/">Discuss an assessment <span aria-hidden="true">↗</span></a>
+      <IntroCallBooking variant="button" />
     </div>
   </section>
 
@@ -88,7 +89,7 @@ const serviceDescriptions = consultancyServices.map(service => {
 
 <style>
   .hub-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; }
-  .solutions-hub-heading .hub-actions a { margin-top: 0; }
+  .solutions-hub-heading .hub-actions :global(a) { margin-top: 0; }
   .service-scopes { padding-block: 18px 42px; }
   .service-scope { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(32px, 6vw, 96px); padding-block: clamp(38px, 5vw, 70px); }
   .service-scope + .service-scope { border-top: 1px solid var(--line); }

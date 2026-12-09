@@ -1,4 +1,5 @@
 ---
+import IntroCallBooking from "../components/IntroCallBooking.astro";
 import { assessmentName } from "../../shared/consultancy";
 import Base from "../layouts/Base.astro";
 import { organizationSchema, serviceSchema } from "../../shared/seo";
@@ -12,9 +13,9 @@ const schema = serviceSchema({ name: assessmentName, description, path: "/assess
       <div>
         <p class="eyebrow"><span class="signal-dot"></span>Paid advisory service</p>
         <h1>AI &amp; Workflow<br /><span>Assessment</span></h1>
-        <p class="hero-summary">Where would automation actually help? We trace the work with your team and give you a prioritized roadmap you can put into practice yourself.</p>
+        <p class="hero-summary">Start with a free intro call about the work you want to improve. If you choose a paid assessment, we trace the work with your team and deliver a prioritized roadmap you can put into practice yourself.</p>
         <div class="hero-actions">
-          <a class="button" href="/consultation/">Ask about an assessment <span aria-hidden="true">↗</span></a>
+          <IntroCallBooking variant="button" />
           <a class="text-link" href="#sample-roadmap">See a sample roadmap <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -62,9 +63,9 @@ const schema = serviceSchema({ name: assessmentName, description, path: "/assess
       <a class="text-link" href="/solutions/">Explore CPL services <span aria-hidden="true">↗</span></a>
     </div>
     <div class="assessment-inquiry">
-      <h3>Start with a conversation</h3>
-      <p>Tell us where work gets stuck. We’ll discuss fit and agree on the assessment scope and fee with you before paid work starts.</p>
-      <a class="button" href="/consultation/">Ask about an assessment <span aria-hidden="true">↗</span></a>
+      <h3>Discuss your assessment</h3>
+      <p>Bring one workflow to the free intro call. We’ll discuss who does the work and what you want to learn, then agree on scope and fee if you decide to commission the assessment.</p>
+      <IntroCallBooking variant="button" />
     </div>
   </section>
 </Base>
