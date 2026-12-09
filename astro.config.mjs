@@ -8,6 +8,9 @@ export default defineConfig({
   site,
   output: "static",
   trailingSlash: "always",
+  build: {
+    inlineStylesheets: "never",
+  },
   integrations: [
     react(),
     sitemap({

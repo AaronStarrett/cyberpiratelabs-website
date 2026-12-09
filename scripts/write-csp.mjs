@@ -45,6 +45,13 @@ https://:version-cyberpiratelabs-website.astarrett.workers.dev/*
   X-Robots-Tag: noindex, nofollow
 `;
 
+// Workers Static Assets rejects any _headers line longer than 2,000 characters.
+for (const [index, line] of headers.split("\n").entries()) {
+  if (line.length > 2000) {
+    throw new Error(`_headers line ${index + 1} is ${line.length} characters. Cloudflare allows 2000.`);
+  }
+}
+
 writeFileSync("dist/_headers", headers);
 writeFileSync("public/_headers", headers);
 console.log(`CSP includes ${scriptHashes.size} script hashes and ${styleHashes.size} style hashes.`);
