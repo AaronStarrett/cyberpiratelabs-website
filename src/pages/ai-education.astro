@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import { breadcrumbSchema, organizationSchema, serviceSchema } from "../../shared/seo";
+import "../styles/solutions.css";
+import "../styles/custom-automation.css";
+
+const description = "Standalone AI education for individuals, groups and company teams. Learn live online or arrange in-person training in Indiana with the AI tools you already use.";
+const breadcrumbs = [{ name: "Services", path: "/solutions/" }, { name: "AI Education", path: "/ai-education/" }];
+const jsonLd = [
+  organizationSchema(),
+  serviceSchema({ name: "AI Education", description, path: "/ai-education/", serviceType: "AI education for teams and individuals" }),
+  breadcrumbSchema(breadcrumbs),
+];
+---
+<Base title="AI Education for Teams and Individuals | Cyber Pirate Labs" description={description} jsonLd={jsonLd}>
+  <section id="service" class="solutions-hub-intro custom-intro">
+    <div class="wrap">
+      <nav class="solution-breadcrumb" aria-label="Breadcrumb"><a href="/solutions/">Services</a><span aria-hidden="true">/</span><span aria-current="page">AI Education</span></nav>
+      <div class="custom-intro-grid">
+        <div>
+          <h1>AI <span>Education</span></h1>
+          <p class="hero-summary">Get more from the AI tools you already use. Practice asking for what you need, checking the answer against a source and deciding what information is safe to share.</p>
+          <div class="custom-offer-actions">
+            <a class="button" href="/consultation/?topic=ai-training#inquiry-heading-title">Ask about AI training <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="custom-path-card" aria-labelledby="exercise-title">
+          <p class="eyebrow">Example exercise</p>
+          <h2 id="exercise-title">Would you send this recap?</h2>
+          <p>Suppose your meeting notes say, “Maya might review the draft on Friday.” An AI summary says, “Maya will approve the draft on Friday.”</p>
+          <p>Compare the summary with the notes. What did the tool turn into a promise? Rewrite the line so the reader knows what still needs confirmation.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="wrap education-formats" aria-labelledby="formats-title">
+    <div>
+      <h2 id="formats-title">Choose how you learn</h2>
+      <p>Aaron teaches live online and offers in-person training in Indiana by arrangement. All three formats are available independently of CPL consulting.</p>
+      <p>Each format has its own price. Individual 1:1 coaching is the lowest-priced option.</p>
+    </div>
+    <dl>
+      <div>
+        <dt>Individual 1:1 coaching</dt>
+        <dd>Work directly with Aaron on a task you handle yourself. For example, turn a set of instructions into a checklist and check each step against the original.</dd>
+      </div>
+      <div>
+        <dt>Group classes</dt>
+        <dd>Practice alongside other learners. Try different ways to ask the same question, compare the answers and discuss which details need a second look.</dd>
+      </div>
+      <div>
+        <dt>Private company team workshops</dt>
+        <dd>Work with your colleagues on a shared task, such as drafting customer replies. Use a fictional example to practice leaving out sensitive details and reviewing a draft before anyone sends it.</dd>
+      </div>
+    </dl>
+    <p class="rollout-link">Introducing a new workflow to your team? <a class="text-link" href="/solutions/#training">Explore team training and rollout <span aria-hidden="true">↗</span></a></p>
+  </section>
+</Base>
+<style>
+  .education-formats { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px clamp(32px, 7vw, 95px); align-items: start; padding-block: clamp(42px, 6vw, 84px); }
+  .education-formats h2 { font-size: clamp(32px, 3.5vw, 48px); }
+  .education-formats p, dd { max-width: 58ch; margin: 14px 0 0; color: var(--muted); line-height: 1.65; }
+  dl { margin: 0; }
+  dl > div + div { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
+  dt { font-size: 23px; font-weight: 600; }
+  dd { margin-top: 6px; }
+  .rollout-link { grid-column: 1 / -1; }
+  @media (max-width: 768px) { .education-formats { grid-template-columns: 1fr; } }
+</style>

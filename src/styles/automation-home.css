@@ -104,7 +104,7 @@
 .cpl-home [id]{scroll-margin-top:100px}
 @media(prefers-reduced-motion:reduce){.cpl-home *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-/* Five service summaries link directly to their full scopes. */
+/* Service summaries link directly to their full scopes. */
 .consultancy-index {
   list-style: none;
   padding: 0;

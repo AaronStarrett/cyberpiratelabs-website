@@ -27,7 +27,7 @@ export const consultancyServices = [
   {
     id: "training",
     name: "Team training and rollout",
-    summary: "Give each person the practice and instructions to run the new process.",
+    summary: "Train each role to run a newly implemented workflow and handle exceptions.",
     situation: "A change that looks clear in a demo can be harder to use on a busy shift. We train each role on its own tasks, including when to review an output or ask for help.",
     deliverables: [
       "Role-based training using examples from the work your team does.",
@@ -55,6 +55,17 @@ export const consultancyServices = [
       "A multi-team process design with clear responsibilities across handoffs.",
       "A phased plan to keep, integrate or replace systems where the evidence supports it.",
       "Training, adoption checks and measured results for each phase before deciding whether to expand.",
+    ],
+  },
+  {
+    id: "education",
+    name: "AI Education",
+    summary: "Learn to use existing AI tools through 1:1 coaching, group classes or private company workshops.",
+    situation: "Choose AI Education on its own. Sessions are available virtually or in person in Indiana by arrangement.",
+    deliverables: [
+      "Individual 1:1 coaching focuses on a task you bring, with time to practice and ask questions.",
+      "Group classes give participants guided practice with tasks such as drafting a follow-up and checking it against the source.",
+      "Private company workshops use examples from your team’s work and the AI tools your staff use.",
     ],
   },
 ] as const;

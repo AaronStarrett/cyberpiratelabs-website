@@ -12,7 +12,7 @@ export function organizationSchema() {
     legalName: "Cyber Pirate Labs, LLC",
     url: `${SITE_ORIGIN}/`,
     logo: `${SITE_ORIGIN}/brand/cpl-logo.png`,
-    description: "Cyber Pirate Labs is a hands-on AI and automation consultancy for businesses across industries. Its paid AI & Workflow Assessment delivers a prioritized roadmap. Implementation, integration, training and ongoing support can be scoped separately.",
+    description: "Cyber Pirate Labs is a hands-on AI and automation consultancy for businesses across industries. Its paid AI & Workflow Assessment delivers a prioritized roadmap. It also offers implementation, team rollout, ongoing support, phased transformation and live AI education for teams and individuals.",
   };
 }
 

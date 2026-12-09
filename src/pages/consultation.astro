@@ -9,17 +9,19 @@ import "../styles/custom-automation.css";
     <div class="wrap contact-grid">
       <div class="contact-copy">
         <p class="eyebrow">Contact Cyber Pirate Labs</p>
-        <h1>Ask about<br /><span>an assessment.</span></h1>
-        <p class="hero-summary">Ask about the paid AI &amp; Workflow Assessment or tell us what brought you here. Maybe your team retypes order details, chases client paperwork or spends hours reconciling invoices.</p>
+        <h1>Ask about<br /><span data-inquiry-topic="assessment">an assessment.</span><span data-inquiry-topic="ai-training" hidden>AI training.</span></h1>
+        <p class="hero-summary" data-inquiry-topic="assessment">Ask about the paid AI &amp; Workflow Assessment or tell us what brought you here. Maybe your team retypes order details, chases client paperwork or spends hours reconciling invoices.</p>
+        <p class="hero-summary" data-inquiry-topic="ai-training" hidden>Tell us what you’d like to learn and who the training is for. Use the form to ask about training, or book a free intro call if you’d like to talk through the options first.</p>
         <a class="text-link inquiry-jump" href="#inquiry-heading-title">Go to the inquiry form <span aria-hidden="true">↓</span></a>
         <IntroCallBooking />
-        <div class="demo-expectations">
+        <div class="demo-expectations" data-inquiry-topic="assessment">
           <span>01</span><p><strong>Start with a conversation.</strong> We’ll respond to your inquiry and discuss what you’d like to understand.</p>
           <span>02</span><p><strong>Decide on the assessment.</strong> We agree on the workflows to review, what we’ll deliver and the fee before you commission the work.</p>
           <span>03</span><p><strong>Use the roadmap your way.</strong> You can act on the ranked recommendations with your own team or another provider. If you’d like CPL to build an integration or automation, we scope and price that work separately.</p>
         </div>
         <div class="contact-path-links">
-          <a class="text-link" href="/assessment/">What the assessment covers <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/assessment/" data-inquiry-topic="assessment">What the assessment covers <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/ai-education/" data-inquiry-topic="ai-training" hidden>Explore AI education <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="mailto:astarrett@cyberpiratelabs.com">Prefer email? Contact CPL <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -27,3 +29,7 @@ import "../styles/custom-automation.css";
     </div>
   </section>
 </Base>
+
+<style>
+  [data-inquiry-topic][hidden] { display: none !important; }
+</style>
