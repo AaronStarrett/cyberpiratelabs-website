@@ -1,26 +1,26 @@
 export const consultancyFaqs = [
   {
-    q: "What should we bring to the free intro call?",
-    a: "Bring a task that takes too long or an AI tool you’d like to learn. Tell us what you do today and what a useful result would look like. The call helps us decide together whether a paid service fits.",
+    q: "Do you work with my industry?",
+    a: "We work across industries. If your team spends time retyping information, chasing updates or checking the same details in several systems, we can start there.",
   },
   {
-    q: "What do we get from the paid assessment?",
-    a: "You get a map of the workflows we review, ranked opportunities and a written roadmap. It explains likely costs and benefits, the assumptions behind them, who needs to review the work and how to measure the result.",
+    q: "Does every workflow need AI?",
+    a: "No. A better form or a connection between two tools may solve the problem. AI is useful for work like sorting requests and drafting reports from messy notes.",
   },
   {
-    q: "Can we buy the assessment and do the implementation ourselves?",
-    a: "Yes. The paid AI & Workflow Assessment stands on its own. You can act on the roadmap internally, work with another provider or ask CPL to quote an implementation project. Implementation has its own scope and fee.",
+    q: "What should I bring to the free call?",
+    a: "Bring an example of a task that slows you down. A short description is enough. Leave out passwords and private customer details.",
   },
   {
-    q: "How do you decide where AI will help?",
-    a: "We look at the task, the quality of the information and what could go wrong. A form, checklist or connection between existing tools can be enough. When AI can help, the roadmap identifies what it could draft or suggest and what a person should check.",
+    q: "What does the paid assessment include?",
+    a: "You get a workflow map and a written plan that ranks changes by benefit, effort and risk. It explains the cost assumptions, who reviews the work and how to measure the result.",
   },
   {
-    q: "Which industries can use the assessment?",
-    a: "We assess business workflows across industries, including construction, trades, field service, professional services, retail and manufacturing. We start by learning how your team works and what a change would need to achieve.",
+    q: "Can our own team build from the plan?",
+    a: "Yes. The report is yours. Your team can use it internally, share it with another provider or ask us for a separate fixed-price quote.",
   },
   {
-    q: "What if we want CPL to build a workflow?",
-    a: "We can quote a fixed-price build in your environment with an agreed scope, success measure, testing, training and handoff. Afterward, you can run it yourself or arrange optional monthly support with agreed limits.",
+    q: "Who hosts and supports the automation?",
+    a: "Your team can host it, or we can discuss hosting it for you. We agree on responsibilities before the build. Ongoing monitoring, fixes and improvements are available under a separate support agreement.",
   },
 ];

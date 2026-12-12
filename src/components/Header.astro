@@ -1,27 +1,43 @@
 ---
 import IntroCallBooking from "./IntroCallBooking.astro";
+import Wordmark from "./Wordmark.astro";
 const path = Astro.url.pathname;
+const links = [
+  ["/solutions/", "Services"], ["/#use-cases", "Workflow Lab"],
+  ["/#how-it-works", "How it works"], ["/ai-education/", "AI Education"], ["/#about", "About"]
+];
 ---
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Cyber Pirate Labs home"><img src="/brand/cpl-logo-160.webp" width="160" height="160" alt="" /><span>Cyber Pirate Labs<small>AI &amp; AUTOMATION CONSULTING</small></span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu <span aria-hidden="true">☰</span></button>
+    <a class="cpl-brand" href="/" aria-label="Cyber Pirate Labs home"><Wordmark /></a>
+    <button class="menu-toggle" aria-expanded="false" aria-label="Menu" aria-controls="site-nav" type="button"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="nav" aria-label="Primary">
-      <a href="/assessment/" aria-current={path === '/assessment/' ? 'page' : undefined}>Assessment</a>
-      <a href="/solutions/" aria-current={path === '/solutions/' ? 'page' : undefined}>Services</a>
-      <a href="/#use-cases">Examples</a>
-      <a href="/#about">About</a>
-      <a href="/ai-education/" aria-current={path === '/ai-education/' ? 'page' : undefined}>AI Education</a>
+      {links.map(([href, label]) => <a href={href} aria-current={path === href ? "page" : undefined}>{label}</a>)}
     </nav>
     <IntroCallBooking variant="header" />
   </div>
 </header>
-<noscript><style>.menu-toggle{display:none!important}@media(max-width:900px){.header-inner{flex-wrap:wrap;padding-block:15px}.nav{display:flex;position:static;flex-wrap:wrap;border:0;box-shadow:none;padding:0;background:transparent;font-size:14px;gap:15px}.nav-cta{padding:8px 10px}}</style></noscript>
 <script>
  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
  const nav = document.querySelector<HTMLElement>('#site-nav');
- const close = () => { toggle?.setAttribute('aria-expanded','false'); nav?.classList.remove('is-open'); };
- toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded',String(open)); nav?.classList.toggle('is-open',open); });
- nav?.addEventListener('click', event => { if (event.target instanceof Element && event.target.closest('a')) close(); });
- document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { close(); toggle.focus(); } });
+ const header = document.querySelector('.site-header');
+ if (toggle && nav && header) {
+   const setMenu = (open: boolean) => {
+     toggle.setAttribute('aria-expanded',String(open));
+     nav.classList.toggle('is-open',open);
+   };
+   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+   nav.addEventListener('click', () => setMenu(false));
+   const closeOutside = (event: Event) => {
+     if (event.target instanceof Node && !header.contains(event.target)) setMenu(false);
+   };
+   document.addEventListener('pointerdown', closeOutside);
+   document.addEventListener('focusin', closeOutside);
+   document.addEventListener('keydown', event => {
+     if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+       setMenu(false);
+       toggle.focus();
+     }
+   });
+ }
 </script>

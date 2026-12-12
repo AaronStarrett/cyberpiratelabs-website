@@ -1,0 +1,6 @@
+---
+interface Props { iconOnly?: boolean; }
+const { iconOnly = false } = Astro.props;
+---
+<span class="cpl-symbol" aria-hidden="true"><img src="/brand/cpl-logo-160.webp" width="160" height="160" alt="" /></span>
+{!iconOnly && <span class="cpl-name">Cyber Pirate <b>Labs</b></span>}

@@ -16,8 +16,8 @@ export const consultancyServices = [
   {
     id: "implementation",
     name: "Implementation and automation",
-    summary: "Put the recommended change to work in your own systems, with a tested workflow your team can run.",
-    situation: "If you commission a build, we agree on a fixed price for a defined scope. We build in your environment, test the agreed result with your team and hand over the operating instructions.",
+    summary: "Connect your tools and give your team a tested workflow they can run.",
+    situation: "We agree on a fixed price, the work it covers and who will host it. We build the workflow, test it with your team and hand over the operating instructions.",
     deliverables: [
       "A working workflow, integration, internal AI assistant or custom tool, depending on the job.",
       "Tests against agreed examples, including incomplete inputs and exceptions that need a person.",
@@ -27,7 +27,7 @@ export const consultancyServices = [
   {
     id: "training",
     name: "Team training and rollout",
-    summary: "Give the people running a new workflow the practice to review results, resolve exceptions and take over.",
+    summary: "Help your team check results, fix exceptions and run the workflow independently.",
     situation: "Your staff practice the jobs they will actually do. The person approving a result learns what to check, and the person maintaining the workflow learns how to recover when a step fails.",
     deliverables: [
       "Role-based training using examples from the work your team does.",
@@ -39,7 +39,7 @@ export const consultancyServices = [
     id: "support",
     name: "Ongoing support and improvement",
     summary: "Keep an existing workflow running as your forms, systems and business rules change.",
-    situation: "For optional monthly support, we agree on a separate scope covering the workflows to monitor, who responds to failures and which improvements fit within the agreed limits.",
+    situation: "Choose what you want us to monitor each month. We agree on who handles failures and which improvements the monthly fee covers.",
     deliverables: [
       "An optional monthly scope listing covered workflows, maintenance and monitoring.",
       "Agreed limits for fixes, improvements and support requests.",
@@ -49,7 +49,7 @@ export const consultancyServices = [
   {
     id: "transformation",
     name: "Phased digital transformation",
-    summary: "Reduce rework across departments and measure what changes at each handoff.",
+    summary: "Fix handoffs between departments, one step at a time.",
     situation: "When the same issue crosses several teams, we map their handoffs together. Each phase has an owner and a measure of success, so you can review the result before deciding whether to expand.",
     deliverables: [
       "A multi-team process design with clear responsibilities across handoffs.",
@@ -60,7 +60,7 @@ export const consultancyServices = [
   {
     id: "education",
     name: "AI Education",
-    summary: "Put the AI tools you already use to work through 1:1 coaching, group classes or private company workshops.",
+    summary: "Learn to use AI through personal coaching, group classes or private workshops.",
     situation: "On the free intro call, discuss what you want to learn. If a standalone class fits, choose the format and agree on a price and date. Sessions are available virtually or in person in Indiana by arrangement.",
     deliverables: [
       "Individual 1:1 coaching focuses on a task you bring, with time to practice and ask questions.",

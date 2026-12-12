@@ -3,7 +3,6 @@ import IntroCallBooking from "../../components/IntroCallBooking.astro";
 import Base from "../../layouts/Base.astro";
 import { assessmentName, consultancyServices } from "../../../shared/consultancy";
 import { organizationSchema, serviceSchema } from "../../../shared/seo";
-import "../../styles/solutions.css";
 
 const serviceDescriptions = consultancyServices.map(service => {
   if (service.id === "strategy") {
@@ -19,108 +18,148 @@ const serviceDescriptions = consultancyServices.map(service => {
   });
   return { ...schema, "@id": schema.url };
 });
----
 
+const serviceIcons = {
+  strategy: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16",
+  implementation: "M3 3h7v7H3zM14 14h7v7h-7zM10 6.5h4a3.5 3.5 0 0 1 3.5 3.5v4M6.5 10v4a3.5 3.5 0 0 0 3.5 3.5h4",
+  training: "M3 3h18v13H3zM8 21l4-5 4 5M8 10l3 2 5-5",
+  support: "M4 14v-3a8 8 0 0 1 16 0v5a5 5 0 0 1-5 5h-3M4 11h3v6H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Zm16 0h-3v6h3a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Z",
+  transformation: "M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4",
+  education: "M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7",
+};
+---
 <Base title="AI and Automation Consulting Services | Cyber Pirate Labs"
-  description="Explore six ways CPL can help: assess workflows, implement a fixed-price build, train your team, support a workflow, redesign cross-team work or teach practical AI skills."
+  description="Choose an AI and workflow assessment, a custom build, training, support or a standalone AI class. Start with a free call to discuss your team’s goals."
   jsonLd={[organizationSchema(), ...serviceDescriptions]}>
-  <section class="solutions-hub-intro">
+  <section class="services-intro">
     <div class="wrap">
-      <p class="eyebrow"><span class="signal-dot"></span>Consulting and AI education</p>
-      <div class="solutions-hub-heading">
-        <h1>AI and automation<br /><span>for your operations.</span></h1>
-        <div>
-          <p>Bring us the work that is slowing you down or the AI skill you want to learn. On a free intro call, we’ll discuss which service fits and what you’d receive.</p>
-          <div class="hub-actions">
-            <IntroCallBooking variant="button" />
-            <a class="text-link" href="/assessment/">See what the assessment includes <span aria-hidden="true">↗</span></a>
-          </div>
+      <div>
+        <p class="eyebrow">Our services</p>
+        <h1>AI &amp; automation <span>for your team.</span></h1>
+      </div>
+      <div>
+        <p>Show us a task that slows you down or a skill you want to learn. We’ll help you decide where to start on a free intro call.</p>
+        <div class="hero-actions" id="examples">
+          <IntroCallBooking variant="button" />
+          <a class="text-link" href="/#use-cases">See workflow examples</a>
         </div>
       </div>
-      <nav class="solution-group-nav" aria-label="Consulting and education services">
-        {consultancyServices.map(service => <a href={`#${service.id}`}>{service.id === "strategy" ? "Assessment and advisory" : service.name} <span aria-hidden="true">↓</span></a>)}
-      </nav>
     </div>
   </section>
 
-  <section class="consulting-path" aria-labelledby="consulting-path-title">
-    <div class="wrap">
-      <h2 id="consulting-path-title">How a consulting engagement works</h2>
-      <ol class="engagement-steps">
-        <li><h3>Free intro call</h3><p>Tell us where a process stalls and what a better result would look like. We’ll discuss whether an assessment would help.</p></li>
-        <li><h3>Optional paid assessment</h3><p>Get a report you keep. It maps the work and ranks changes by value, effort and risk. Use it on your own or with a provider you choose.</p></li>
-        <li><h3>Optional fixed-price build</h3><p>If you hire CPL to implement a change, we agree on a separate scope, price and acceptance checks. We build and test it in your environment.</p></li>
-        <li><h3>Optional ongoing support</h3><p>Run the workflow yourself or arrange a separate support scope that names what we monitor, maintain and improve.</p></li>
-      </ol>
-      <p class="education-path"><strong>Here for AI Education?</strong> Start with the free intro call, then choose a standalone class if it fits. We’ll agree on the format, price and date with you.</p>
-    </div>
-  </section>
-
-  <div class="wrap service-scopes">
+  <div class="wrap service-list">
     {consultancyServices.map(service => (
-      <section id={service.id} class="service-scope" aria-labelledby={`${service.id}-title`}>
-        <div>
-          {service.id === "strategy" && <p class="eyebrow">{service.name}</p>}
-          <h2 id={`${service.id}-title`}>
-            {service.id === "education" ? <a href="/ai-education/">{service.name}</a>
-              : service.id === "strategy" ? assessmentName : service.name}
-          </h2>
-          <p>{service.situation}</p>
-          {service.id === "strategy" && <a class="text-link" href="/assessment/">See what the assessment includes <span aria-hidden="true">↗</span></a>}
-        </div>
-        <div class="service-deliverables">
-          <h3>{service.id === "education" ? "Ways to learn" : "What you get"}</h3>
-          <ul>{service.deliverables.map(item => <li>{item}</li>)}</ul>
-        </div>
+      <section id={service.id} aria-labelledby={`${service.id}-title`}>
+        <details>
+          <summary>
+            <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d={serviceIcons[service.id]} /></svg>
+            <h2 id={`${service.id}-title`}>{service.id === "strategy" ? assessmentName : service.name}</h2>
+            <span class="overview">{service.summary}</span>
+            <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" /></svg>
+          </summary>
+          <div class="deliverables">
+            <div>
+              <h3>How it works</h3>
+              <p>{service.situation}</p>
+              {service.id === "strategy" && <a class="text-link" href="/assessment/">See a sample assessment</a>}
+              {service.id === "education" && <a class="text-link" href="/ai-education/">Try a sample lesson</a>}
+            </div>
+            <div>
+              <h3>{service.id === "education" ? "Ways to learn" : "What you get"}</h3>
+              <ul>{service.deliverables.map(item => <li>{item}</li>)}</ul>
+            </div>
+          </div>
+        </details>
       </section>
     ))}
   </div>
 
-  <section class="solution-closing">
+  <section class="engagement" aria-labelledby="consulting-path-title">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">Getting started</p>
-        <h2>What would you like to work on?</h2>
-        <p>Bring a task that takes too long, a handoff you want to improve or an AI tool you want to learn. We’ll use the intro call to discuss what would help.</p>
+      <h2 id="consulting-path-title">How a project works</h2>
+      <ol>
+        <li><h3>Free intro call</h3><p>Talk through one workflow and what you want to change.</p></li>
+        <li><h3>Paid assessment</h3><p>If you choose an assessment, you get a written plan to use with any provider.</p></li>
+        <li><h3>Optional build</h3><p>We agree on a fixed price and tests for the work before we build.</p></li>
+        <li><h3>Optional support</h3><p>Run it yourself or arrange monthly monitoring and improvements with us.</p></li>
+      </ol>
+      <div class="next">
+        <p>You can also book <a href="/ai-education/">AI classes</a> on their own.</p>
+        <IntroCallBooking variant="button" />
       </div>
-      <IntroCallBooking variant="button" />
     </div>
   </section>
-
-  <div id="examples" class="wrap lab-reference">
-    <a class="text-link" href="/#use-cases">Visit the Workflow Lab <span aria-hidden="true">↗</span></a>
-  </div>
 </Base>
 
 <style>
-  .hub-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; }
-  .solutions-hub-heading .hub-actions :global(a) { margin-top: 0; }
-  .service-scopes { padding-block: 18px 42px; }
-  .service-scope { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(32px, 6vw, 96px); padding-block: clamp(38px, 5vw, 70px); }
-  .service-scope + .service-scope { border-top: 1px solid var(--line); }
-  .service-scope h2 { font-size: clamp(31px, 3.45vw, 48px); }
-  .service-scope p { max-width: 54ch; margin-top: 18px; color: var(--muted); }
-  .service-scope .eyebrow { margin: 0 0 12px; color: var(--teal); }
-  .service-scope .text-link { margin-top: 18px; }
-  .service-deliverables { padding: 24px 28px; background: #e5f1eb; border-left: 3px solid #60a99c; }
-  .service-deliverables h3 { font-size: 17px; letter-spacing: 0; }
-  .service-deliverables ul { margin: 14px 0 0; padding-left: 1.1em; font-size: 16px; line-height: 1.55; }
-  .service-deliverables li + li { margin-top: 10px; }
-  .service-deliverables li::marker { color: #267b75; }
-  .consulting-path { border-block: 1px solid var(--line); background: #e5f1eb; padding-block: clamp(32px, 4vw, 56px); }
-  .consulting-path h2 { font-size: clamp(30px, 3.2vw, 44px); }
-  .engagement-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding: 0; margin: 28px 0; list-style-position: inside; }
-  .engagement-steps li { border-top: 1px solid #a9c8bd; padding-top: 12px; }
-  .engagement-steps li::marker { color: var(--teal); font: 14px var(--mono); }
-  .engagement-steps h3 { display: inline; font-size: 19px; }
-  .engagement-steps p, .education-path { margin-top: 9px; color: var(--muted); line-height: 1.55; }
-  .education-path { max-width: 78ch; }
-  .service-scope h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
-  .lab-reference { padding-block: 25px; }
-  @media (max-width: 960px) { .engagement-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .engagement-steps { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) {
-    .service-scope { grid-template-columns: 1fr; gap: 22px; }
-    .service-deliverables { padding: 20px; }
+  .services-intro { background: radial-gradient(ellipse at 85% 100%, #dcf6ff, transparent 62%), linear-gradient(#fff, #f2f8fb); border-bottom: 1px solid var(--line); }
+  .services-intro .wrap, .deliverables { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); }
+  .services-intro .wrap { align-items: center; padding-block: clamp(2.75rem, 5vw, 5rem); }
+  h1 { font-size: clamp(2.45rem, 4.9vw, 4.6rem); }
+  h1 span { display: block; }
+  .services-intro .wrap > div + div p { color: var(--muted); max-width: 48ch; font-size: 1.125rem; }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+  .service-list { padding-block: clamp(1.5rem, 3vw, 3rem); }
+  .service-list section + section { border-top: 1px solid var(--line); }
+  .service-list section:target { background: #f2f8fb; box-shadow: -.25rem 0 var(--teal); }
+  summary {
+    display: grid;
+    grid-template-columns: auto 1fr 1.25fr auto;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2rem);
+    padding: 2rem 1rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary h2 { font-size: clamp(1.35rem, 2vw, 1.875rem); letter-spacing: -.035em; line-height: 1.2; transition: color .2s; }
+  summary:hover h2, details[open] h2 { color: var(--teal); }
+  summary svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+  .symbol { width: 2rem; color: var(--teal); }
+  .overview { color: var(--muted); font-size: 1rem; line-height: 1.55; }
+  .expand { width: 2.5rem; border-radius: 50%; border: 1px solid #c6ddea; padding: .5rem; transition: transform .22s, background .22s; }
+  summary:hover .expand { background: #eff8fc; }
+  details[open] .expand { transform: rotate(45deg); background: var(--navy); color: #fff; border-color: var(--navy); }
+  .deliverables { background: #f2f8fb; border-radius: 1rem; padding: clamp(1.25rem, 3vw, 2.5rem); margin-bottom: 1.5rem; }
+  .deliverables h3, .engagement h3 { font-size: 1.2rem; letter-spacing: -.025em; line-height: 1.25; }
+  .deliverables p, .deliverables ul, .engagement li p { margin: .7rem 0 0; font-size: 1rem; color: var(--muted); }
+  .deliverables ul { padding-left: 1.1rem; }
+  .deliverables li + li { margin-top: .5rem; }
+  .deliverables li::marker { color: var(--teal); }
+  .deliverables a { margin-top: 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .deliverables { animation: reveal .3s ease-out; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(-.4rem); } }
+  }
+  .engagement { border-top: 1px solid var(--line); background: #f2f8fb; padding-block: clamp(3rem, 5vw, 5rem); }
+  .engagement h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+  .engagement ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin: 3rem 0 2rem; padding: 0; }
+  .engagement li { position: relative; padding: 1.5rem 1.4rem 0 0; border-top: 2px solid #bad9e6; }
+  .engagement li::before { content: ""; position: absolute; top: -8px; left: 0; width: 10px; height: 10px; border-radius: 100%; border: 2px solid var(--teal); background: #88f4db; box-shadow: 0 0 0 5px #d8f1f3; }
+  .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .next p a { text-decoration: underline; text-underline-offset: .2em; font-weight: 700; color: var(--teal); }
+  @media (max-width: 850px) {
+    .services-intro .wrap, .deliverables { grid-template-columns: 1fr; }
+    summary { grid-template-columns: auto 1fr auto; gap: .6rem 1rem; padding: 1.4rem .75rem; }
+    .overview { grid-area: 2 / 2 / 3 / -1; }
+    .symbol { width: 1.6rem; }
+    .expand { grid-area: 1 / 3; width: 2.125rem; padding: .35rem; }
+    .engagement ol { grid-template-columns: 1fr; margin: 2rem 0; }
+    .engagement li { padding: 0 0 1.75rem 1.5rem; border-top: 0; border-left: 2px solid #bad9e6; }
+    .engagement li:last-child { padding-bottom: 0; border-color: transparent; }
+    .engagement li::before { left: -8px; top: .3rem; }
+  }
+  @media (max-width: 480px) {
+    summary { gap: .6rem .65rem; }
+    .overview { grid-column: 1 / -1; }
   }
 </style>
+
+<script>
+  function openLinkedService() {
+    const service = document.querySelector<HTMLDetailsElement>(".service-list section:target details");
+    if (service) service.open = true;
+  }
+  openLinkedService();
+  window.addEventListener("hashchange", openLinkedService);
+</script>

@@ -1,18 +1,23 @@
+---
+import Wordmark from "./Wordmark.astro";
+---
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <a class="brand footer-brand" href="/">
-      <img src="/brand/cpl-logo-160.webp" width="160" height="160" alt="" loading="lazy" />
-      <span>Cyber Pirate Labs<small>AI &amp; AUTOMATION CONSULTING</small></span>
-    </a>
-    <p>Hands-on AI, automation and education for the people doing the work.</p>
-    <nav aria-label="Footer">
+    <div><a class="cpl-brand" href="/" aria-label="Cyber Pirate Labs home"><Wordmark /></a>
+      <p>AI consulting, workflow automation and hands-on training.</p>
+    </div>
+    <nav aria-label="Services">
+      <strong>Work with us</strong>
       <a href="/assessment/">AI &amp; Workflow Assessment</a>
-      <a href="/solutions/">Consulting services</a>
+      <a href="/solutions/">All services</a>
       <a href="/ai-education/">AI Education</a>
-      <a href="/#about">About</a>
-      <a href="/#use-cases">Workflow examples</a>
+      <a href="/#use-cases">Workflow Lab</a>
+    </nav>
+    <nav aria-label="Company">
+      <strong>Company</strong>
+      <a href="/#about">About CPL</a>
       <a href="/#faq">Common questions</a>
-      <a href="/contact/">Contact CPL</a>
+      <a href="/contact/">Contact us</a>
     </nav>
   </div>
   <div class="wrap footer-bottom">

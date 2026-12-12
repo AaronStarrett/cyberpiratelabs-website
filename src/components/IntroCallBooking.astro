@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { introCallBookingUrl } from "../../shared/intro-call-booking";
 
 interface Props { variant?: "note" | "button" | "header"; }
@@ -13,6 +14,6 @@ const href = !booking ? (onConsultation ? "#inquiry-heading-title" : "/consultat
   <a class={variant === "header" ? "nav-cta" : variant === "button" ? "button" : "text-link"}
      href={href} target={openCalendar ? "_blank" : undefined} rel={openCalendar ? "noopener noreferrer" : undefined}
      aria-description={openCalendar ? "Free 60-minute Google Meet call. Google Calendar opens in a new tab." : undefined}>
-    {booking ? "Book a free intro call" : "Send an inquiry"} <span aria-hidden="true">↗</span>
+    <Icon name={booking ? "calendar" : "mail"} size={19} />{booking ? "Book a free intro call" : "Send an inquiry"}
   </a>
 )}

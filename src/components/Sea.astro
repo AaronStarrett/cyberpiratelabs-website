@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+---
+<div class="seascape">
+  <div class="ship-scene" aria-hidden="true">
+    <img src="/illustrations/cpl-ship-1536.webp" srcset="/illustrations/cpl-ship-840.webp 840w, /illustrations/cpl-ship-1536.webp 1536w" sizes="(max-width: 770px) 106vw, (min-width:1450px) 880px, 62vw" width="1536" height="1024" alt="" fetchpriority="high" />
+  </div>
+  <canvas class="wake" aria-hidden="true"></canvas>
+  <button class="sea-motion" type="button" aria-label="Pause animation" hidden><Icon name="pause" size={18} /><Icon name="start" size={18} /></button>
+</div>
+<script>
+  import { initSea } from "../sea";
+  const scene = document.querySelector<HTMLElement>(".seascape");
+  if (scene) initSea(scene);
+</script>
