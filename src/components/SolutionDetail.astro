@@ -26,7 +26,7 @@ const demoHref = demoRequestHref({ solution: solution.slug });
       <div class="solution-sample-composition">
         <div class="solution-agent-art"><PirateAgentIllustration variant={solution.delivery} /></div>
         <div class="solution-result-card">
-          <span class="solution-sample-label">Fictional example · {solution.delivery}</span>
+          <span class="solution-sample-label">Workflow example · {solution.delivery}</span>
           <h2>{solution.demo.resultTitle}</h2>
           <dl>{solution.demo.result.slice(0, 3).map(field => <div><dt>{field.label}</dt><dd>{field.value}</dd></div>)}</dl>
           <p><span aria-hidden="true">↳</span> {solution.demo.next}</p>
@@ -56,7 +56,7 @@ const demoHref = demoRequestHref({ solution: solution.slug });
 
 <section id="sample" class="experience-section solution-experience" aria-labelledby="solution-sample-heading">
   <div class="wrap">
-    <div class="section-heading"><div><p class="eyebrow">A fictional demonstration</p><h2 id="solution-sample-heading">{solution.demo.title}</h2></div><p>Follow the conversation and its useful result. This sample does not make calls, send messages or take action in your systems.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">Workflow demonstration</p><h2 id="solution-sample-heading">{solution.demo.title}</h2></div><p>Follow the conversation and its useful result. This sample does not make calls, send messages or take action in your systems.</p></div>
     <AgentExperience solution={solution.slug} compact client:visible />
     <p><a class="text-link" href={demoHref}>Send a question about this example <span aria-hidden="true">↗</span></a></p>
   </div>

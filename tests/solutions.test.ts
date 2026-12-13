@@ -31,7 +31,7 @@ describe("selected solution catalog", () => {
     expect(new Set(solutions.map(({ slug }) => slug)).size).toBe(10);
   });
 
-  it.each(solutions)("$name supplies the reusable detail page and an explicitly fictional demonstration", (solution) => {
+  it.each(solutions)("$name supplies the reusable detail page and a clearly labeled sample demonstration", (solution) => {
     for (const field of ["headline", "problem", "benefit", "configuration", "next", "human", "scope"] as const) {
       expect(solution[field].trim(), `${solution.slug}.${field}`).not.toBe("");
     }
@@ -40,7 +40,7 @@ describe("selected solution catalog", () => {
     expect(solution.inclusions.every((text) => text.trim().length > 0)).toBe(true);
     expect(solution.fit.length).toBeGreaterThan(0);
     expect(solutionGroups.some(({ id }) => id === solution.group)).toBe(true);
-    expect(solution.demo.title).toMatch(/^Fictional demo/);
+    expect(solution.demo.title).toMatch(/^Sample demo/);
     expect(solution.demo.resultTitle).toMatch(/^Sample /);
     expect(solution.demo.turns.length).toBeGreaterThanOrEqual(2);
     expect(solution.demo.turns.some(({ speaker }) => speaker === "visitor")).toBe(true);

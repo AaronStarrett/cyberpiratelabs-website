@@ -72,7 +72,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["phone-front-desk"],
     relatedSlugs: ["sales-call-screening-and-transfer", "ready-to-review-quote-requests"],
     demo: {
-      title: "Fictional demo · an after-hours flooring request",
+      title: "Sample demo · an after-hours flooring request",
       turns: [
         { speaker: "visitor", text: "I'd like an estimate to replace the flooring in two bedrooms." },
         { speaker: "agent", text: "The team is closed. What size is the area, where is the property, and how can they reach you?" },
@@ -112,7 +112,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["phone-front-desk"],
     relatedSlugs: ["after-hours-inquiry-capture", "website-front-desk"],
     demo: {
-      title: "Fictional demo · screen a service inquiry",
+      title: "Sample demo · screen a service inquiry",
       turns: [
         { speaker: "visitor", text: "Can I speak with someone about replacing flooring in two bedrooms in Brookside?" },
         { speaker: "agent", text: "That fits this example's criteria. Simulated transfer to one configured human number: no answer. What callback details should the team review?" },
@@ -154,7 +154,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["lead-to-next-step"],
     relatedSlugs: ["service-selection-assistant", "booking-assistance"],
     demo: {
-      title: "Fictional demo · a bathroom-remodel brief",
+      title: "Sample demo · a bathroom-remodel brief",
       turns: [
         { speaker: "visitor", text: "How much for a bathroom remodel?" },
         { speaker: "agent", text: "I can gather details for the team. What work, approximate size, location, timing, budget, and contact details should they review?" },
@@ -196,7 +196,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["lead-to-next-step"],
     relatedSlugs: ["service-selection-assistant", "booking-assistance"],
     demo: {
-      title: "Fictional demo · area and opening-hours questions",
+      title: "Sample demo · area and opening-hours questions",
       turns: [
         { speaker: "visitor", text: "Do you serve Brookside, and when is the office open?" },
         { speaker: "agent", text: "In this example, Brookside is in the approved service area. Office hours are Monday to Friday, 9 am to 5 pm." },
@@ -235,7 +235,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["lead-to-next-step"],
     relatedSlugs: ["website-front-desk", "ready-to-review-quote-requests", "booking-assistance"],
     demo: {
-      title: "Fictional demo · compare cleaning options",
+      title: "Sample demo · compare cleaning options",
       turns: [
         { speaker: "visitor", text: "Should I choose regular, deep, or move-out cleaning?" },
         { speaker: "agent", text: "Are you maintaining an occupied home, looking for a more thorough clean, or moving out?" },
@@ -275,7 +275,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["customer-care"],
     relatedSlugs: ["booking-assistance", "first-line-troubleshooting", "complaint-and-feedback-intake"],
     demo: {
-      title: "Fictional demo · prepare for an agency kickoff",
+      title: "Sample demo · prepare for an agency kickoff",
       turns: [
         { speaker: "visitor", text: "What should I send the agency before our campaign kickoff?" },
         { speaker: "agent", text: "Bring your campaign goal and audience notes. If you have them, include the brand guide and target launch date." },
@@ -314,7 +314,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["lead-to-next-step"],
     relatedSlugs: ["service-selection-assistant", "website-front-desk", "new-customer-welcome-guide"],
     demo: {
-      title: "Fictional demo · find the right appointment page",
+      title: "Sample demo · find the right appointment page",
       turns: [
         { speaker: "visitor", text: "I want to discuss a project, but I'm not ready to choose a service." },
         { speaker: "agent", text: "The example introductory consultation explains the options. Is this your first conversation with the team?" },
@@ -353,7 +353,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["customer-care"],
     relatedSlugs: ["new-customer-welcome-guide", "complaint-and-feedback-intake", "employee-procedure-help-desk"],
     demo: {
-      title: "Fictional demo · a setup check and human next step",
+      title: "Sample demo · a setup check and human next step",
       turns: [
         { speaker: "visitor", text: "The setup guide will not open in my browser." },
         { speaker: "agent", text: "Try the approved guide link, reload the page, then check that your browser is supported by the example instructions." },
@@ -393,7 +393,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["customer-care"],
     relatedSlugs: ["first-line-troubleshooting", "new-customer-welcome-guide"],
     demo: {
-      title: "Fictional demo · a short shipment for review",
+      title: "Sample demo · a short shipment for review",
       turns: [
         { speaker: "visitor", text: "Our stationery order arrived with fewer boxes than the packing slip lists." },
         { speaker: "agent", text: "What arrived, how can the supplier reach you, and what would you like them to check?" },
@@ -433,7 +433,7 @@ export const solutions: Solution[] = [
     bundleSlugs: ["team-knowledge"],
     relatedSlugs: ["new-customer-welcome-guide", "first-line-troubleshooting"],
     demo: {
-      title: "Fictional demo · find an opening procedure",
+      title: "Sample demo · find an opening procedure",
       turns: [
         { speaker: "visitor", text: "Where is the opening checklist for the front desk?" },
         { speaker: "agent", text: "This public example uses invented material only. The sample checklist is: check the work area, review the day plan, then prepare the welcome materials." },

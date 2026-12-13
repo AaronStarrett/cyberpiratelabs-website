@@ -1,22 +1,6 @@
 /** Fictional inputs and drafts for the browser-only Workflow Lab. */
 export const workflowExamples = [
   {
-    id: "field-report",
-    choice: "Field report",
-    sector: "Construction & field service",
-    task: "Turn a crew update into a daily report",
-    source: "Crew message",
-    input: "West wing today. Hung 6 doors, still need 2 handles. Sam thinks Friday for delivery? Need someone to check that.",
-    output: "Daily report draft",
-    fields: [
-      ["Work completed", "Six doors hung in the west wing."],
-      ["Open item", "Two handles still needed."],
-      ["Delivery date", "Friday was suggested. Confirmation needed."],
-    ],
-    review: "The site supervisor verifies the count and delivery date before releasing the report to the office.",
-    method: "Separate completed work from open items. Flag a tentative date for confirmation.",
-  },
-  {
     id: "client-intake",
     choice: "Client intake",
     sector: "Professional services",
@@ -31,6 +15,22 @@ export const workflowExamples = [
     ],
     review: "The account lead confirms the revised scope and schedule with the client before committing the team.",
     method: "Prefer the latest explicit revision and distinguish a requested date from a confirmed deadline.",
+  },
+  {
+    id: "field-report",
+    choice: "Field report",
+    sector: "Construction & field service",
+    task: "Turn a crew update into a daily report",
+    source: "Crew message",
+    input: "West wing today. Hung 6 doors, still need 2 handles. Sam thinks Friday for delivery? Need someone to check that.",
+    output: "Daily report draft",
+    fields: [
+      ["Work completed", "Six doors hung in the west wing."],
+      ["Open item", "Two handles still needed."],
+      ["Delivery date", "Friday was suggested. Confirmation needed."],
+    ],
+    review: "The site supervisor verifies the count and delivery date before releasing the report to the office.",
+    method: "Separate completed work from open items. Flag a tentative date for confirmation.",
   },
   {
     id: "stock-receiving",

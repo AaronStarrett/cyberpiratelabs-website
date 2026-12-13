@@ -2,95 +2,95 @@
 import Base from "../layouts/Base.astro";
 import AutomationStage from "../components/AutomationStage.astro";
 import IntroCallBooking from "../components/IntroCallBooking.astro";
-import Icon from "../components/Icon.astro";
-import Sea from "../components/Sea.astro";
+import { consultancyServices } from "../../shared/consultancy";
 import { organizationSchema } from "../../shared/seo";
 import { consultancyFaqs } from "../../shared/site";
 import "../styles/automation-home.css";
-const services = [
-  {name:"AI consulting", icon:"compass", detail:"Find the tasks worth automating.", url:"/assessment/"},
-  {name:"Custom automation", icon:"layers", detail:"Connect your tools and cut repeat work.", url:"/solutions/#implementation"},
-  {name:"AI training", icon:"cap", detail:"Learn by practicing on your own work.", url:"/ai-education/"},
-] as const;
+
 const steps = [
-  {title:"Bring one task to a free call", body:"Walk Aaron through a task that takes too long. You’ll talk through what a better result would look like and whether a paid assessment makes sense.", link:"/consultation/", action:"Meet with Aaron", icon:"chat"},
-  {title:"Get a plan you can keep", body:"In a paid AI & Workflow Assessment, we map the work with your team. The report ranks what you can automate today, what needs better data and what people should decide.", link:"/assessment/", action:"See a sample report", icon:"report"},
-  {title:"Choose who builds it", body:"Use the plan yourself or ask us for a fixed-price build. We agree on tests, connect your tools and train your team to handle exceptions before launch.", link:"/solutions/#implementation", action:"Explore implementation", icon:"layers"},
-  {title:"Run it with or without us", body:"Your team gets instructions for running the workflow. If you’d like ongoing help, we can monitor it and make improvements under a separate support agreement.", link:"/solutions/#support", action:"See support options", icon:"wrench"},
-] as const;
+  ["Start with a free intro call", "Tell us what slows your team down and what you want to change."],
+  ["Get a plan you keep", "A paid assessment shows what to automate now, what needs to change first and what should stay manual."],
+  ["Choose whether to build", "If you want us to build it, we agree on a fixed price, test it with your team and train them to use it."],
+  ["Get support if you need it", "Run it yourself or have us maintain and improve it under a separate agreement."],
+];
 ---
-<Base title="AI Consulting & Workflow Automation | Cyber Pirate Labs"
-  description="Cyber Pirate Labs helps businesses automate repetitive work, connect existing tools and train their teams. Explore six examples or book a free intro call."
+<Base title="AI Consulting & Business Automation | Cyber Pirate Labs"
+  description="Cyber Pirate Labs helps businesses across industries simplify how work gets done. Explore AI assessments, custom automation, training and ongoing support."
   jsonLd={organizationSchema()}>
-  <section class="horizon" aria-labelledby="home-heading">
-    <div class="wrap horizon-inner">
-      <div class="horizon-copy">
-        <p class="eyebrow"><Icon name="waves" size={23} /> AI &amp; automation consulting</p>
-        <h1 id="home-heading">Put busywork<br /><span>on autopilot.</span></h1>
-        <p class="horizon-summary">We build automations that turn emails into tasks and notes into reports, then train your team to use them.</p>
-        <div class="horizon-actions">
-          <IntroCallBooking variant="button" />
-          <a class="watch" href="#use-cases"><Icon name="play" size={23} /> See it in action</a>
-        </div>
-      </div>
-      <Sea />
-    </div>
-  </section>
-
-  <section id="solutions" aria-label="What we do" class="offers">
-    <div id="services" class="wrap offer-list">
-      {services.map(service => <a href={service.url}>
-        <span class="tile-icon"><Icon name={service.icon} size={32} /></span>
-        <div><h2>{service.name}</h2><p>{service.detail}</p></div>
-      </a>)}
-    </div>
-  </section>
-
-  <section id="use-cases" class="lab-section" aria-labelledby="lab-title">
-    <div class="wrap">
-      <div class="lab-intro">
+  <div class="cpl-home">
+    <section class="home-hero" aria-labelledby="home-heading">
+      <div class="wrap hero-columns">
         <div>
-          <p class="eyebrow"><Icon name="route" /> Workflow Lab</p>
-          <h2 id="lab-title">See automation in action.</h2>
+          <p class="eyebrow"><span class="signal-dot"></span>AI consulting &amp; automation</p>
+          <h1 id="home-heading">Find the bottleneck.<br />Build the fix.<br /><span>Train your team.</span></h1>
+          <p class="hero-copy-text">We help businesses in any industry cut repetitive work. We figure out what’s worth automating, build around the tools you use, and teach your team how to use it.</p>
+          <div class="home-actions">
+            <IntroCallBooking variant="button" />
+            <a class="text-link" href="#services">See our services</a>
+          </div>
         </div>
-        <p>Pick a sample task. See what AI can prepare and where your team makes the call.</p>
+        <div class="hero-pirate" aria-hidden="true">
+          <img src="/illustrations/cpl-pirate-agent-chat@2x.webp" srcset="/illustrations/cpl-pirate-agent-chat.webp 480w, /illustrations/cpl-pirate-agent-chat@2x.webp 960w" sizes="(max-width: 700px) 180px, 370px" width="480" height="480" alt="" fetchpriority="high" />
+        </div>
       </div>
-      <AutomationStage id="experience" />
-    </div>
-  </section>
+    </section>
 
-  <section id="how-it-works" class="pathway" aria-labelledby="pathway-title">
-    <div class="wrap pathway-grid">
-      <div>
-        <p class="eyebrow"><Icon name="compass" /> How it works</p>
-        <h2 id="pathway-title">Start with one <span>bottleneck.</span></h2>
-        <p class="pathway-note">After the free call, you choose how far to go. You can also book <a href="/ai-education/">AI training</a> on its own.</p>
-        <a class="text-link" href="/solutions/">Explore all services</a>
+    <section id="solutions" class="home-section" aria-labelledby="services-heading">
+      <div class="wrap" id="services">
+        <h2 id="services-heading">What we do</h2>
+        <ul class="consultancy-index service-cards">
+          {consultancyServices.map(service => <li><a href={service.id === "education" ? "/ai-education/" : service.id === "strategy" ? "/assessment/" : `/solutions/#${service.id}`}><div><h3>{service.label}</h3><p>{service.summary}</p></div></a></li>)}
+        </ul>
+        <p class="section-lead service-note-home">Microsoft, Google or something else? We start with what you already use. We can build in your tools, connect approved systems, or make a custom app when you need one.</p>
       </div>
-      <div class="step-list">
-        {steps.map((step,i) => <details name="path" open={i===0}>
-          <summary><span class="step-symbol"><Icon name={step.icon} size={24} /></span>{step.title}<Icon name="down" /></summary>
-          <div><p>{step.body}</p><a class="text-link" href={step.link}>{step.action}</a></div>
-        </details>)}
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="about" class="meet" aria-labelledby="founder-title">
-    <div class="wrap meet-inner">
-      <div class="portrait"><img src="/brand/aaron-founder-headshot.webp" width="512" height="512" loading="lazy" alt="Aaron Starrett" /></div>
-      <div>
-        <p class="eyebrow">Founder, Cyber Pirate Labs</p>
-        <h2 id="founder-title">Meet Aaron Starrett.</h2>
-        <p>Aaron worked in IT and field operations before founding Cyber Pirate Labs. He leads every intro call and teaches our AI classes.</p>
-        <p>Bring him a report your team retypes every Friday. He’ll ask where the numbers come from, who checks them and what you could stop doing by hand.</p>
-        <IntroCallBooking variant="button" />
+    <section id="how-it-works" class="home-section assessment-intro" aria-labelledby="path-heading">
+      <div class="wrap">
+        <h2 id="path-heading">How we work with you</h2>
+        <ol class="map-steps engagement-steps">
+          {steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}
+        </ol>
+        <p class="section-lead">Just want <a class="text-link" href="/ai-education/">AI classes</a>? Start with the same free call. No assessment needed.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="faq" class="wrap questions" aria-labelledby="faq-title">
-    <div><p class="eyebrow">FAQ</p><h2 id="faq-title">Common questions</h2><a class="text-link" href="/contact/">Contact us</a></div>
-    <div>{consultancyFaqs.map(faq => <details><summary>{faq.q}<Icon name="plus" /></summary><p>{faq.a}</p></details>)}</div>
-  </section>
+    <section id="use-cases" class="home-section lab-section" aria-labelledby="lab-title">
+      <div class="wrap">
+        <h2 id="lab-title">What can you automate?</h2>
+        <p class="section-lead">Collect complete requests, route approvals, check orders or hand off work between teams.</p>
+        <details class="workflow-disclosure">
+          <summary>Try the Workflow Lab</summary>
+          <p class="section-lead">Pick a workflow to see what automation can prepare and where your team checks the result.</p>
+          <AutomationStage id="experience" />
+        </details>
+      </div>
+    </section>
+
+    <section id="about" class="home-section founder-section" aria-labelledby="founder-title">
+      <div class="wrap founder-grid">
+        <img src="/brand/aaron-founder-headshot.webp" width="512" height="512" loading="lazy" decoding="async" alt="Aaron Starrett" />
+        <div><p class="eyebrow">Founder, Cyber Pirate Labs</p><h2 id="founder-title">Meet Aaron Starrett</h2>
+          <p>Aaron brings a background in IT and field operations. He leads the free intro calls and teaches CPL’s AI classes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="home-section" aria-labelledby="faq-title"><div class="wrap home-faq">
+      <h2 id="faq-title">Common questions</h2>
+      <div>{consultancyFaqs.map(faq => <details><summary>{faq.q}<span aria-hidden="true">+</span></summary><p>{faq.a}</p></details>)}</div>
+    </div></section>
+    <section class="home-call-band final-band" aria-labelledby="closing-title">
+      <div class="wrap"><div><h2 id="closing-title">What’s slowing your team down?</h2><p>Bring one task to the free intro call. We’ll talk through what could help.</p></div><IntroCallBooking variant="button" /></div>
+    </section>
+  </div>
 </Base>
+<script>
+  const showLab = () => {
+    if (location.hash !== "#use-cases") return;
+    const lab = document.querySelector<HTMLDetailsElement>(".workflow-disclosure");
+    if (lab) lab.open = true;
+  };
+  showLab();
+  window.addEventListener("hashchange", showLab);
+</script>

@@ -70,7 +70,7 @@ export const solutionAgentScenarios: AgentScenario[] = solutions.map((solution) 
     kind: "inquiry",
     approvedInformation: internal
       ? "A fictional, approved procedure is the only source for this staff example. Real private material requires verified controlled access."
-      : "Only the service details supplied in this fictional example are available. There is no live customer, account, booking, or operational connection.",
+      : "Only the service details supplied in this sample workflow are available. There is no live customer, account, booking, or operational connection.",
     delivery: solution.delivery,
     // One authored script, bound to its actual delivery. No simulated channel switching.
     stories: { voice: messages, chat: messages },

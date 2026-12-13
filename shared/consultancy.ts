@@ -4,7 +4,8 @@ export const consultancyServices = [
   {
     id: "strategy",
     name: "AI strategy and advisory",
-    summary: "Find out what to automate, what needs better data and which decisions to keep with people.",
+    label: "AI & workflow assessments",
+    summary: "Get a clear plan for what to automate, what to fix first and what to leave alone.",
     situation: "You keep the assessment report. It maps how the work happens today and explains which changes are worth making first, so you can decide where to spend time and money.",
     deliverables: [
       "A workflow map showing who does each step, where information changes hands and where time is lost.",
@@ -16,7 +17,8 @@ export const consultancyServices = [
   {
     id: "implementation",
     name: "Implementation and automation",
-    summary: "Connect your tools and give your team a tested workflow they can run.",
+    label: "Automation & integrations",
+    summary: "Connect your tools, automate repeat tasks or build a custom app.",
     situation: "We agree on a fixed price, the work it covers and who will host it. We build the workflow, test it with your team and hand over the operating instructions.",
     deliverables: [
       "A working workflow, integration, internal AI assistant or custom tool, depending on the job.",
@@ -27,7 +29,8 @@ export const consultancyServices = [
   {
     id: "training",
     name: "Team training and rollout",
-    summary: "Help your team check results, fix exceptions and run the workflow independently.",
+    label: "Rollout & team training",
+    summary: "Get your team ready to use and manage what we build.",
     situation: "Your staff practice the jobs they will actually do. The person approving a result learns what to check, and the person maintaining the workflow learns how to recover when a step fails.",
     deliverables: [
       "Role-based training using examples from the work your team does.",
@@ -38,7 +41,8 @@ export const consultancyServices = [
   {
     id: "support",
     name: "Ongoing support and improvement",
-    summary: "Keep an existing workflow running as your forms, systems and business rules change.",
+    label: "Ongoing support",
+    summary: "Get optional monitoring, fixes and improvements as your needs change.",
     situation: "Choose what you want us to monitor each month. We agree on who handles failures and which improvements the monthly fee covers.",
     deliverables: [
       "An optional monthly scope listing covered workflows, maintenance and monitoring.",
@@ -49,7 +53,8 @@ export const consultancyServices = [
   {
     id: "transformation",
     name: "Phased digital transformation",
-    summary: "Fix handoffs between departments, one step at a time.",
+    label: "Phased digital transformation",
+    summary: "Improve processes and systems across teams, one phase at a time.",
     situation: "When the same issue crosses several teams, we map their handoffs together. Each phase has an owner and a measure of success, so you can review the result before deciding whether to expand.",
     deliverables: [
       "A multi-team process design with clear responsibilities across handoffs.",
@@ -60,12 +65,13 @@ export const consultancyServices = [
   {
     id: "education",
     name: "AI Education",
-    summary: "Learn to use AI through personal coaching, group classes or private workshops.",
+    label: "AI Education",
+    summary: "Learn to use AI in live one-on-one, group or company sessions.",
     situation: "On the free intro call, discuss what you want to learn. If a standalone class fits, choose the format and agree on a price and date. Sessions are available virtually or in person in Indiana by arrangement.",
     deliverables: [
       "Individual 1:1 coaching focuses on a task you bring, with time to practice and ask questions.",
       "Group classes give participants guided practice with tasks such as drafting a follow-up and checking it against the source.",
-      "Private company workshops use examples from your team’s work and the AI tools your staff use.",
+      "Private company workshops use examples from your teamΓÇÖs work and the AI tools your staff use.",
     ],
   },
 ] as const;

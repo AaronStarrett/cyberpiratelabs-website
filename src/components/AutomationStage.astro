@@ -16,7 +16,7 @@ const scenarios = {
 } as const;
 ---
 <fieldset class="workflow-lab" id={id} data-workflow-lab>
-  <legend class="visually-hidden">Choose a fictional example</legend>
+  <legend class="visually-hidden">Choose a workflow example</legend>
   <label class="lab-picker" hidden>
     <span class="visually-hidden">Choose a workflow</span>
     <select>
@@ -37,7 +37,7 @@ const scenarios = {
         <article class="lab-panel" id={id + "-panel-" + example.id} aria-labelledby={id + "-task-" + example.id}>
           <header>
             <div>
-              <p class="lab-meta">{example.sector} · Fictional example</p>
+              <p class="lab-meta">{example.sector}</p>
               <h3 id={id + "-task-" + example.id}>{example.task}</h3>
             </div>
             <button type="button" class="lab-replay" aria-label="Replay" hidden><Icon name="replay" size={18} /> Replay</button>

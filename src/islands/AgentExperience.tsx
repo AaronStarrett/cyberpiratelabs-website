@@ -309,7 +309,7 @@ export default function AgentExperience({ initialMode = "voice", initialScenario
           <p>{focused.next}</p>
         </section>}
       </details>
-      <noscript><p className="agent-noscript">The complete fictional example is available above without JavaScript. Enable JavaScript to use playback controls.</p></noscript>
+      <noscript><p className="agent-noscript">The complete sample workflow is available above without JavaScript. Enable JavaScript to use playback controls.</p></noscript>
     </div>
   );
 }
