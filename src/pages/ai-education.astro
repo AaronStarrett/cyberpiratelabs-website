@@ -28,21 +28,27 @@ const jsonLd = [
       <aside aria-labelledby="exercise-title">
         <div class="lesson-head">
           <p class="eyebrow">Try a sample lesson</p>
-          <h2 id="exercise-title">Would you send this?</h2>
+          <h2 id="exercise-title">Turn meeting notes into a to-do list.</h2>
           <dl>
-            <div><dt>Meeting notes</dt><dd>“Maya might review the draft on Friday.”</dd></div>
-            <div><dt>AI recap</dt><dd>“Maya will approve the draft on Friday.”</dd></div>
+            <div><dt>Your notes</dt><dd>"Jamie will send the quote by Thursday. We still need someone to confirm the delivery date."</dd></div>
+            <div><dt>Your goal</dt><dd>A checklist that shows who does what and by when.</dd></div>
           </dl>
         </div>
         <fieldset>
-          <legend>What changed in the recap?</legend>
-          <input type="radio" name="lesson" id="date" aria-describedby="date-feedback" />
-          <label for="date">The day of the review</label>
-          <input type="radio" name="lesson" id="promise" aria-describedby="promise-feedback" />
-          <label for="promise">A possibility became a promise</label>
+          <legend>What would you ask AI?</legend>
+          <input type="radio" name="lesson" id="lesson-summary" aria-describedby="summary-feedback" />
+          <label for="lesson-summary">"Summarize these notes."</label>
+          <input type="radio" name="lesson" id="lesson-checklist" aria-describedby="checklist-feedback" />
+          <label for="lesson-checklist">"List each task, who owns it, and when it's due."</label>
           <div class="feedback" aria-live="polite" aria-atomic="true">
-            <p id="date-feedback"><strong>Look again.</strong> Both versions say Friday. Compare what Maya might do with what the recap says she’ll do.</p>
-            <p id="promise-feedback"><strong>Exactly.</strong> The notes only mention a possible review. A safer recap would say “Maya may review the draft Friday. Please confirm.”</p>
+            <p id="summary-feedback"><strong>Try the other prompt.</strong> A summary tells you what was discussed. Asking for a checklist gives you a list you can act on.</p>
+            <div id="checklist-feedback">
+              <p><strong>That's it.</strong> You asked for a specific result. Here's the checklist:</p>
+              <ul>
+                <li>Send the quote: Jamie, Thursday.</li>
+                <li>Confirm the delivery date: owner and due date still needed.</li>
+              </ul>
+            </div>
           </div>
         </fieldset>
       </aside>
@@ -116,7 +122,7 @@ const jsonLd = [
   input:focus-visible + label { outline: 3px solid var(--teal); outline-offset: 3px; }
   .feedback p { display: none; margin-top: 1rem; color: var(--muted); }
   .feedback strong { color: var(--navy); }
-  #date:checked ~ .feedback #date-feedback, #promise:checked ~ .feedback #promise-feedback { display: block; }
+  .lesson-intro #lesson-summary:checked ~ .feedback #summary-feedback, .lesson-intro #lesson-checklist:checked ~ .feedback #checklist-feedback { display: block; }
   @media (prefers-reduced-motion: no-preference) {
     .feedback p { animation: reveal .3s ease-out; }
     @keyframes reveal { from { opacity: 0; transform: translateY(.45rem); } }
@@ -135,4 +141,7 @@ const jsonLd = [
     .lesson-intro, .education-formats { grid-template-columns: 1fr; }
     .lesson-intro aside { width: min(100%, 35rem); }
   }
+  #checklist-feedback { display: none; }
+  #checklist-feedback p { display: block; }
+  #checklist-feedback ul { margin: .45rem 0 0; padding-left: 1.2rem; }
 </style>
