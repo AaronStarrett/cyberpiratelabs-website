@@ -38,7 +38,7 @@
 .consultancy-index a > span { color: #007e77; font-size: 24px; }
 .founder-section { background: #e4f1ec; }
 .founder-grid { grid-template-columns: minmax(180px,280px) minmax(0,590px); justify-content: center; }
-.founder-grid img { width: 100%; height: auto; border-radius: 10px; }
+.founder-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center top; border-radius: 10px; }
 .home-faq { grid-template-columns: .75fr 1.25fr; align-items: start; }
 .home-faq details { border-bottom: 1px solid #aecdc2; padding-block: 13px; }
 .home-faq summary { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 18px; cursor: pointer; list-style: none; }
