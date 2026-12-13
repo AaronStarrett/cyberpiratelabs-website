@@ -1,135 +1,103 @@
 ---
 import { workflowExamples } from "../../shared/workflow-lab";
 import Icon from "./Icon.astro";
-import Wordmark from "./Wordmark.astro";
 import "../styles/automation-stage.css";
 
 interface Props { id?: string; }
 const { id = "workflow-lab" } = Astro.props;
-const scenarios = {
-  "field-report": { icon:"report", question:"Can the office count on Friday delivery?", choices:["Confirm Friday","Check with Sam"], correct:1 },
-  "client-intake": { icon:"mail", question:"Can the team promise a proof date?", choices:["Check the schedule","Promise the 14th"], correct:0 },
-  "stock-receiving": { icon:"boxes", question:"Which quantity should you verify?", choices:["30 received","27 received"], correct:1 },
-  "shift-handoff": { icon:"swap", question:"Did the sensor cause the stops?", choices:["Still unknown","Yes, confirmed"], correct:0 },
-  "maintenance-request": { icon:"wrench", question:"Is this a repeat repair?", choices:["Yes, same issue","Check the history"], correct:1 },
-  "class-registration": { icon:"cap", question:"Are both attendees set for the morning?", choices:["Check both times","Book both seats"], correct:0 },
-} as const;
 ---
 <fieldset class="workflow-lab" id={id} data-workflow-lab>
-  <legend class="visually-hidden">Choose a workflow example</legend>
-  <label class="lab-picker" hidden>
-    <span class="visually-hidden">Choose a workflow</span>
-    <select>
-      {workflowExamples.map(example => <option value={example.id}>{example.choice}</option>)}
-    </select>
-    <Icon name="down" />
-  </label>
-
+  <legend class="visually-hidden">Choose an industry to run the simulation</legend>
   <div class="lab-grid">
     {workflowExamples.map((example, index) => {
-      const sample = scenarios[example.id];
+      const panelId = id + "-" + example.id;
       return <div class="lab-case">
-        <input class="lab-radio visually-hidden" type="radio" name={id + "-choice"} id={id + "-choice-" + example.id}
-          value={example.id} checked={index === 0} aria-controls={id + "-panel-" + example.id} />
-        <label class="lab-choice" for={id + "-choice-" + example.id}>
-          <Icon name={sample.icon} size={19} /> {example.choice}
+        <label class="lab-choice">
+          <input class="visually-hidden" type="radio" name={id + "-industry"} value={example.id}
+            checked={index === 0} aria-controls={panelId} />
+          <Icon name={example.icon} size={20} />{example.industry}
         </label>
-        <article class="lab-panel" id={id + "-panel-" + example.id} aria-labelledby={id + "-task-" + example.id}>
-          <header>
+        <article class="lab-panel" id={panelId} aria-labelledby={panelId + "-event"}>
+          <header class="lab-trigger">
             <div>
-              <p class="lab-meta">{example.sector}</p>
-              <h3 id={id + "-task-" + example.id}>{example.task}</h3>
+              <p class="lab-meta"><Icon name="bolt" size={18} />{example.source}</p>
+              <h3 id={panelId + "-event"}>{example.event}</h3>
             </div>
-            <button type="button" class="lab-replay" aria-label="Replay" hidden><Icon name="replay" size={18} /> Replay</button>
+            <label class="lab-condition">
+              <input type="checkbox" role="switch" class="visually-hidden" />
+              <span class="lab-switch" aria-hidden="true"></span>
+              <span><b>What if</b> {example.condition}?</span>
+            </label>
+            <button type="button" class="lab-replay" aria-label="Replay simulation" hidden>
+              <Icon name="replay" size={19} /><span>Replay</span>
+            </button>
           </header>
-          <div class="lab-process">
-            <div class="lab-source">
-              <h4><Icon name="chat" />{example.source}</h4>
-              <blockquote>“{example.input}”</blockquote>
-            </div>
-            <div class="lab-wire" aria-hidden="true">
-              <span class="lab-core"><Wordmark iconOnly /></span>
-            </div>
-            <div class="lab-sheet">
-              <h4><Icon name="report" size={21} />{example.output}</h4>
-              <dl>
-                {example.fields.map(([name,value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
-              </dl>
+
+          <div class="lab-branches">
+            {example.workflows.map(workflow => (
+              <div class="lab-workflow">
+                <h4><Icon name={workflow.icon} size={21} />{workflow.name}</h4>
+                <dl>
+                  {workflow.actions.map(([system, standard, alternate]) => (
+                    <div class="lab-action">
+                      <dt><Icon name="check" size={15} />{system}</dt>
+                      <dd><span class="lab-standard">{standard}</span><span class="lab-alternate">{alternate}</span></dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+
+          <div class="lab-summary">
+            <div class="lab-progress" aria-hidden="true"><Icon name="layers" />Running three workflows…</div>
+            <div class="lab-result">
+              <Icon name="check" size={22} />
+              <p><span class="lab-standard">{example.outcomes[0]}</span><span class="lab-alternate">{example.outcomes[1]}</span></p>
+              <span class="lab-total">{example.workflows.reduce((sum, workflow) => sum + workflow.actions.length, 0)} actions completed</span>
             </div>
           </div>
-          <fieldset class="lab-verdict">
-            <legend class="visually-hidden">{sample.question}</legend>
-            <div class="lab-question">
-              <div><p class="lab-meta"><Icon name="review" size={18} /> Your call</p><p>{sample.question}</p></div>
-              <div class="lab-answers">
-                {sample.choices.map((answer,i) => <div>
-                  <input type="radio" class="visually-hidden" name={id+"-review-"+index} id={id+"-review-"+index+"-"+i} data-correct={String(i===sample.correct)} />
-                  <label for={id+"-review-"+index+"-"+i}>{answer}</label>
-                </div>)}
-              </div>
-            </div>
-            <div aria-live="polite" aria-atomic="true">
-              <p class="lab-feedback"><strong class="right">That’s right. </strong><strong class="wrong">Take another look. </strong>{example.review}</p>
-            </div>
-          </fieldset>
-          <details class="lab-method"><summary>How the automation works <Icon name="down" size={18} /></summary>
-            <p>{example.method}</p>
-          </details>
+          <p class="lab-rule"><strong>Business rules</strong> {example.rule}</p>
         </article>
-      </div>
+      </div>;
     })}
   </div>
+  <span class="visually-hidden" role="status" aria-atomic="true"></span>
 </fieldset>
 
 <script>
   for (const lab of document.querySelectorAll<HTMLElement>("[data-workflow-lab]")) {
-    const picker = lab.querySelector<HTMLSelectElement>(".lab-picker select");
-    const radios = Array.from(lab.querySelectorAll<HTMLInputElement>(".lab-radio"));
-    if (!picker || !radios.length) continue;
+    const status = lab.querySelector<HTMLElement>("[role=status]");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const animate = () => {
-      const panel = lab.querySelector<HTMLElement>(".lab-radio:checked ~ .lab-panel");
-      if (!panel || reduced.matches) return;
-      panel.classList.remove("running");
-      void panel.offsetWidth;
-      panel.classList.add("running");
+    const play = (announce: boolean) => {
+      const panel = lab.querySelector<HTMLElement>(".lab-choice:has(:checked) + .lab-panel");
+      if (!panel) return;
+      if (!reduced.matches) {
+        panel.classList.remove("running");
+        void panel.offsetWidth;
+        panel.classList.add("running");
+      }
+      if (status && announce) {
+        status.textContent = [panel.querySelector("h3"), panel.querySelector<HTMLElement>(".lab-result p")]
+          .map(node => node?.innerText).join(" ");
+      }
     };
-    const sync = () => {
-      const current = radios.find(radio => radio.checked);
-      if (current) picker.value = current.value;
-      animate();
-    };
-    for (const button of lab.querySelectorAll<HTMLButtonElement>(".lab-replay")) {
-      button.hidden = false;
-      button.addEventListener("click", () => {
-        const panel = button.closest("article");
-        panel?.querySelectorAll<HTMLInputElement>(".lab-answers input").forEach(input => { input.checked=false; });
-        animate();
-      });
-    }
-    picker.addEventListener("change", () => {
-      const selected = radios.find(radio => radio.value === picker.value);
-      if (selected) selected.checked = true;
-      sync();
-    });
-    for (const input of radios) input.addEventListener("change",sync);
-    const pickerLabel = picker.closest("label");
-    if (pickerLabel) pickerLabel.hidden = false;
-    lab.dataset.ready = "true";
+
+    // Keep the first run for when the Lab actually enters the viewport.
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        sync();
         observer.disconnect();
+        play(false);
       }
-    }, {threshold:.35});
+    }, { threshold: 0.2 });
     observer.observe(lab);
-    window.addEventListener("pageshow", () => {
-      const selected = radios.find(radio => radio.checked);
-      if (selected) picker.value=selected.value;
+    lab.addEventListener("change", () => {
+      observer.disconnect();
+      play(true);
     });
-    document.querySelector(".watch")?.addEventListener("click", () => {
-      if (lab.getBoundingClientRect().top < window.innerHeight * .5) animate();
-      else observer.observe(lab);
-    });
+    for (const button of lab.querySelectorAll<HTMLButtonElement>(".lab-replay")) {
+      button.hidden = false;
+      button.addEventListener("click", () => play(true));
+    }
   }
 </script>

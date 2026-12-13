@@ -1,99 +1,159 @@
-/** Fictional inputs and drafts for the browser-only Workflow Lab. */
+/** Parallel actions for the standard and alternate conditions in each local demo. */
 export const workflowExamples = [
   {
-    id: "client-intake",
-    choice: "Client intake",
-    sector: "Professional services",
-    task: "Pull a usable brief from an intake email",
-    source: "Client email",
-    input: "Quick update on the catalog: 12 pages now, not 8. Want a proof the week of the 14th. Photos later. Can someone confirm timing?",
-    output: "Project intake brief",
-    fields: [
-      ["Scope requested", "12-page catalog, revised from eight pages."],
-      ["Requested timing", "Proof during the week of the 14th."],
-      ["Still needed", "Product photos and a confirmed proof date."],
+    id: "logistics",
+    industry: "Logistics",
+    icon: "route",
+    source: "Carrier alert",
+    event: "A carrier cancels 90 minutes before pickup.",
+    condition: "no single truck fits all 18 pallets",
+    rule: "Use approved carriers that can deliver Friday. Dispatch handles any added cost over $400.",
+    workflows: [
+      {
+        name: "Rebook the load",
+        icon: "route",
+        actions: [
+          ["Carrier network", "Booked one truck for 18 pallets.", "Booked two trucks for 9 pallets each."],
+          ["Dispatch", "Routed the driver to the 10 AM pickup.", "Sent both drivers staggered pickup routes."],
+        ],
+      },
+      {
+        name: "Reset the dock",
+        icon: "boxes",
+        actions: [
+          ["Warehouse", "Assigned all 18 pallets to bay 4.", "Split the load across bays 4 and 5."],
+          ["Dock calendar", "Reserved bay 4 for 10 AM.", "Reserved bays for 10 and 10:15 AM."],
+        ],
+      },
+      {
+        name: "Update the order",
+        icon: "report",
+        actions: [
+          ["Accounting", "Posted the $180 freight adjustment.", "Posted $320 in combined extra freight."],
+          ["Customer portal", "Sent a new tracking link and Friday ETA.", "Sent both tracking links and Friday ETAs."],
+        ],
+      },
     ],
-    review: "The account lead confirms the revised scope and schedule with the client before committing the team.",
-    method: "Prefer the latest explicit revision and distinguish a requested date from a confirmed deadline.",
+    outcomes: [
+      "18 pallets rebooked for Friday delivery. $180 extra.",
+      "Two trucks, one Friday delivery window. $320 extra.",
+    ],
   },
   {
-    id: "field-report",
-    choice: "Field report",
-    sector: "Construction & field service",
-    task: "Turn a crew update into a daily report",
-    source: "Crew message",
-    input: "West wing today. Hung 6 doors, still need 2 handles. Sam thinks Friday for delivery? Need someone to check that.",
-    output: "Daily report draft",
-    fields: [
-      ["Work completed", "Six doors hung in the west wing."],
-      ["Open item", "Two handles still needed."],
-      ["Delivery date", "Friday was suggested. Confirmation needed."],
+    id: "construction",
+    industry: "Construction",
+    icon: "layers",
+    source: "Supplier email",
+    event: "Tuesday’s steel delivery slips to Thursday.",
+    condition: "the crane is unavailable Thursday",
+    rule: "Use cleared work areas and approved crane vendors. The project manager handles rental fees above $750.",
+    workflows: [
+      {
+        name: "Rebook equipment",
+        icon: "wrench",
+        actions: [
+          ["Rental portal", "Moved the crane rental to Thursday.", "Booked a matching crane with a backup vendor."],
+          ["Purchasing", "Amended the rental order for $200 extra.", "Replaced the rental order for $610 extra."],
+        ],
+      },
+      {
+        name: "Reschedule the crew",
+        icon: "calendar",
+        actions: [
+          ["Project schedule", "Moved the steel lift to Thursday at 8 AM.", "Moved the steel lift to Thursday at 1 PM."],
+          ["Crew dispatch", "Reassigned Tuesday’s crew to east wing prep.", "Assigned east wing prep until the lift."],
+        ],
+      },
+      {
+        name: "Sync the jobsite",
+        icon: "chat",
+        actions: [
+          ["Gate calendar", "Reserved the north gate for 7 AM setup.", "Booked noon access for the backup crane."],
+          ["Trade messaging", "Sent the morning lift window to four trades.", "Sent four trades the new afternoon access plan."],
+        ],
+      },
     ],
-    review: "The site supervisor verifies the count and delivery date before releasing the report to the office.",
-    method: "Separate completed work from open items. Flag a tentative date for confirmation.",
+    outcomes: [
+      "Crew reassigned and Thursday lift booked. $200 extra.",
+      "Thursday lift secured with a backup crane. $610 extra.",
+    ],
   },
   {
-    id: "stock-receiving",
-    choice: "Stock receipt",
-    sector: "Retail & distribution",
-    task: "Catch an order discrepancy at receiving",
-    source: "Receiving note",
-    input: "PO 184 called for 30 boxes of filters. Counted 27 on the dock. Driver says the rest might be on the next truck.",
-    output: "Receiving exception",
-    fields: [
-      ["Purchase order", "PO 184 · 30 boxes expected."],
-      ["Dock count", "27 boxes received. Three boxes short."],
-      ["Follow-up", "Check the next shipment with the supplier."],
+    id: "hospitality",
+    industry: "Hospitality",
+    icon: "calendar",
+    source: "Group cancellation",
+    event: "A conference cancels its 40-room block.",
+    condition: "only 12 guests chose auto-booking",
+    rule: "Book only guests who opted in at their chosen rate. Reservations handles any payment failures.",
+    workflows: [
+      {
+        name: "Fill from the waitlist",
+        icon: "review",
+        actions: [
+          ["Reservations", "Matched 28 guests to their room types.", "Matched 12 guests to their room types."],
+          ["Payments", "Collected 28 first-night deposits.", "Collected 12 first-night deposits."],
+        ],
+      },
+      {
+        name: "Reopen inventory",
+        icon: "layers",
+        actions: [
+          ["Property system", "Confirmed 28 stays and freed 12 rooms.", "Confirmed 12 stays and freed 28 rooms."],
+          ["Channel manager", "Synced 12 vacancies across booking sites.", "Synced 28 vacancies across booking sites."],
+        ],
+      },
+      {
+        name: "Prepare for arrivals",
+        icon: "mail",
+        actions: [
+          ["Guest messaging", "Sent 28 confirmations with check-in links.", "Sent 12 confirmations with check-in links."],
+          ["Housekeeping", "Scheduled 28 rooms in arrival order.", "Prioritized 12 rooms for the first arrivals."],
+        ],
+      },
     ],
-    review: "The receiving lead checks the count against the packing slip before changing stock or contacting the supplier.",
-    method: "Compare the counted quantity with the purchase order. Keep the suggested delivery out of confirmed stock.",
+    outcomes: [
+      "28 stays confirmed. The remaining 12 rooms are back on sale.",
+      "12 stays confirmed. The remaining 28 rooms are back on sale.",
+    ],
   },
   {
-    id: "shift-handoff",
-    choice: "Shift handoff",
-    sector: "Manufacturing",
-    task: "Carry an unresolved issue into the next shift",
-    source: "End-of-shift note",
-    input: "Line 2 labeler paused twice after lunch. Reset both times. Ran the last batch OK. Can nights check the sensor? No work order yet.",
-    output: "Shift handoff note",
-    fields: [
-      ["Observed", "Line 2 labeler paused twice after lunch."],
-      ["Last known state", "Final batch ran after two resets."],
-      ["Open question", "Sensor check requested. No work order recorded."],
+    id: "retail",
+    industry: "E-commerce",
+    icon: "boxes",
+    source: "Store price change",
+    event: "A $20 price drop affects 60 recent orders.",
+    condition: "15 buyers used a $10 coupon",
+    rule: "Refund the net difference on orders up to 7 days old. Support handles refunds over $25.",
+    workflows: [
+      {
+        name: "Refund the difference",
+        icon: "swap",
+        actions: [
+          ["Order history", "Matched 60 purchases at full price.", "Separated 45 full-price and 15 coupon orders."],
+          ["Payments", "Refunded $20 to each original card.", "Issued 45 refunds of $20 and 15 of $10."],
+        ],
+      },
+      {
+        name: "Balance the books",
+        icon: "report",
+        actions: [
+          ["Accounting", "Posted $1,200 in credits against 60 sales.", "Posted $1,050 in credits against 60 sales."],
+          ["Reconciliation", "Matched 60 refunds to the $1,200 batch.", "Matched both groups to the $1,050 batch."],
+        ],
+      },
+      {
+        name: "Update each buyer",
+        icon: "chat",
+        actions: [
+          ["Customer accounts", "Added a $20 credit note to each order.", "Added individual $10 or $20 credit notes."],
+          ["Email", "Sent 60 itemized refund receipts.", "Sent 60 receipts showing each discount."],
+        ],
+      },
     ],
-    review: "The shift lead confirms the equipment status and decides whether to open a maintenance request.",
-    method: "Separate the operator’s observations from proposed follow-up. Leave the cause unconfirmed.",
-  },
-  {
-    id: "maintenance-request",
-    choice: "Repair intake",
-    sector: "Property management",
-    task: "Turn a tenant message into a maintenance ticket",
-    source: "Tenant message",
-    input: "Unit 4B kitchen tap is dripping again. Usually home after 4. Please text first. Same as last month? I’m not sure.",
-    output: "Maintenance ticket draft",
-    fields: [
-      ["Location and issue", "Unit 4B · dripping kitchen tap."],
-      ["Access request", "Text before visiting. Resident usually home after 4."],
-      ["History", "Possible repeat issue. Prior record needs checking."],
+    outcomes: [
+      "60 buyers refunded automatically. $1,200 reconciled.",
+      "60 refunds, including 15 coupon adjustments. $1,050 reconciled.",
     ],
-    review: "The coordinator checks the history and confirms access before assigning a visit.",
-    method: "Extract the location, issue and access preference. Keep a possible repeat repair separate from a verified one.",
-  },
-  {
-    id: "class-registration",
-    choice: "Class signup",
-    sector: "Continuing education",
-    task: "Organize an incomplete registration request",
-    source: "Workshop inquiry",
-    input: "Could we have two seats in the Thursday spreadsheet class? Morning if possible. My colleague hasn’t picked a time yet.",
-    output: "Registration request",
-    fields: [
-      ["Class requested", "Thursday spreadsheet workshop."],
-      ["Seats requested", "Two, pending availability."],
-      ["Timing", "Morning preferred. Second attendee’s time is unconfirmed."],
-    ],
-    review: "The program coordinator checks availability and confirms both attendees’ times before reserving seats.",
-    method: "Map the message into named registration fields. Leave unknown details open for follow-up.",
   },
 ] as const;

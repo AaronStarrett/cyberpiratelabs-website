@@ -57,13 +57,10 @@ const steps = [
 
     <section id="use-cases" class="home-section lab-section" aria-labelledby="lab-title">
       <div class="wrap">
-        <h2 id="lab-title">What can you automate?</h2>
-        <p class="section-lead">Collect complete requests, route approvals, check orders or hand off work between teams.</p>
-        <details class="workflow-disclosure">
-          <summary>Try the Workflow Lab</summary>
-          <p class="section-lead">Pick a workflow to see what automation can prepare and where your team checks the result.</p>
-          <AutomationStage id="experience" />
-        </details>
+        <p class="eyebrow"><span class="signal-dot"></span>Workflow Lab · Simulation</p>
+        <h2 id="lab-title">One event. Three workflows at once.</h2>
+        <p class="section-lead">Pick an industry. Watch an AI agent act on its own across six systems, within limits you set.</p>
+        <AutomationStage id="experience" />
       </div>
     </section>
 
@@ -85,12 +82,3 @@ const steps = [
     </section>
   </div>
 </Base>
-<script>
-  const showLab = () => {
-    if (location.hash !== "#use-cases") return;
-    const lab = document.querySelector<HTMLDetailsElement>(".workflow-disclosure");
-    if (lab) lab.open = true;
-  };
-  showLab();
-  window.addEventListener("hashchange", showLab);
-</script>
