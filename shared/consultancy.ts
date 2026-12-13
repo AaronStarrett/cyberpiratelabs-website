@@ -71,7 +71,7 @@ export const consultancyServices = [
     deliverables: [
       "Individual 1:1 coaching focuses on a task you bring, with time to practice and ask questions.",
       "Group classes give participants guided practice with tasks such as drafting a follow-up and checking it against the source.",
-      "Private company workshops use examples from your teamΓÇÖs work and the AI tools your staff use.",
+      "Private company workshops use examples from your team's work and the AI tools your staff use.",
     ],
   },
 ] as const;
