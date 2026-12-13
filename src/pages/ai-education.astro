@@ -19,50 +19,35 @@ const jsonLd = [
           <a href="/solutions/">Services</a><span aria-hidden="true">/</span><span aria-current="page">AI Education</span>
         </nav>
         <h1>Learn AI with <span>everyday tasks.</span></h1>
-        <p class="hero-summary">Bring a task you already do. We'll show you how to give AI clear instructions, protect sensitive information and check the result.</p>
+        <p class="hero-summary">Bring a task you already do. We'll show you where AI can help, how to use agents safely and how to tell when the result is good enough to use.</p>
         <div class="hero-actions">
           <IntroCallBooking variant="button" />
           <a class="text-link" href="#formats-title">Compare classes</a>
         </div>
       </div>
-      <aside aria-labelledby="exercise-title">
+      <aside aria-labelledby="lesson-title">
         <div class="lesson-head">
-          <p class="eyebrow">Try a sample lesson</p>
-          <h2 id="exercise-title">Turn meeting notes into assigned tasks.</h2>
-          <dl>
-            <div>
-              <dt>Notes from a project check-in</dt>
-              <dd>
-                <ul class="meeting-notes">
-                  <li><strong>Jamie:</strong> “I’ll send the client the updated quote by Thursday.”</li>
-                  <li><strong>Maya:</strong> “I’ll confirm the delivery date by Friday.”</li>
-                  <li><strong>Alex:</strong> “I’ll update the project schedule by Monday.”</li>
-                </ul>
-              </dd>
-            </div>
-          </dl>
+          <p class="eyebrow">Mini lesson · AI agents 101</p>
+          <h2 id="lesson-title">Give your agent a job, not the keys.</h2>
+          <p class="lesson-summary">A chatbot can tell you which requests need a reply. An agent can check an approved inbox, sort the requests and draft replies for you. Here's how to give it that job without giving up control.</p>
         </div>
-        <fieldset>
-          <legend>What would you ask AI to do?</legend>
-          <input type="radio" name="lesson" id="lesson-summary" aria-describedby="summary-feedback" />
-          <label for="lesson-summary">Summarize the meeting.</label>
-          <input type="radio" name="lesson" id="lesson-checklist" aria-describedby="checklist-intro" />
-          <label for="lesson-checklist">Pull out the agreed next steps and assign them in our task board.</label>
-          <div class="feedback">
-            <p id="summary-feedback"><strong>A summary is useful, but it doesn’t assign the work.</strong> Try the other option to see what each person would get.</p>
-            <div id="checklist-feedback">
-              <p id="checklist-intro"><strong>Review the tasks AI pulled from the notes.</strong></p>
-              <ul class="task-preview" aria-label="Tasks ready to assign">
-                <li><strong>Jamie</strong> · Send the updated quote <span>Due Thursday</span></li>
-                <li><strong>Maya</strong> · Confirm the delivery date <span>Due Friday</span></li>
-                <li><strong>Alex</strong> · Update the project schedule <span>Due Monday</span></li>
-              </ul>
-              <button type="button" id="create-sample-tasks" aria-describedby="sample-task-note">Approve and create 3 tasks</button>
-              <small id="sample-task-note">Demo only. No real tasks or notifications are sent.</small>
-              <div id="task-result" role="status"></div>
-            </div>
-          </div>
-        </fieldset>
+        <div class="lesson-body">
+          <ol class="agent-rules" role="list">
+            <li>
+              <span class="rule-number" aria-hidden="true">01</span>
+              <div><h3>Start with one job.</h3><p>Have it triage incoming requests from one shared inbox, not manage all your email. Start with read-only access.</p></div>
+            </li>
+            <li>
+              <span class="rule-number" aria-hidden="true">02</span>
+              <div><h3>Tell it when to stop.</h3><p>If a customer asks for a delivery date and the agent can't verify it, have it flag the request instead of guessing.</p></div>
+            </li>
+            <li>
+              <span class="rule-number" aria-hidden="true">03</span>
+              <div><h3>Let it draft. You decide what goes out.</h3><p>Test it on past requests first. Keep approval on for customer messages and commitments, even when the routine drafts look good.</p></div>
+            </li>
+          </ol>
+          <p class="lesson-takeaway">In training, we'll take a workflow you already do and help you decide what to delegate, what to check and what to keep human.</p>
+        </div>
       </aside>
     </div>
   </section>
@@ -81,7 +66,7 @@ const jsonLd = [
       </div>
       <div>
         <dt>Group classes</dt>
-        <dd>Try different ways to ask the same question, compare results and practice spotting mistakes with other learners.</dd>
+        <dd>Try real work scenarios together, compare results and practice catching mistakes before they reach a customer.</dd>
       </div>
       <div>
         <dt>Private team workshops</dt>
@@ -91,16 +76,6 @@ const jsonLd = [
     <p class="rollout-link">Introducing a new workflow? <a class="text-link" href="/solutions/#training">Explore team training and rollout</a></p>
   </section>
 </Base>
-<script>
-  const createTasks = document.querySelector<HTMLButtonElement>("#create-sample-tasks");
-  const taskResult = document.querySelector("#task-result");
-  createTasks?.addEventListener("click", () => {
-    if (!taskResult) return;
-    taskResult.textContent = "3 tasks created in the demo board. Jamie, Maya and Alex each have their own assignment and due date.";
-    createTasks.textContent = "3 tasks created";
-    createTasks.disabled = true;
-  });
-</script>
 <style>
   .education {
     background: radial-gradient(ellipse at 85% 78%, #dff8ff, transparent 55%), linear-gradient(#fff, #f2f8fb);
@@ -130,28 +105,16 @@ const jsonLd = [
   .lesson-head { padding: var(--pad); background: radial-gradient(ellipse at 100% 0%, #116478, transparent 75%), #052b4e; color: #fff; }
   .lesson-head .eyebrow { color: #7debd4; margin-bottom: 1rem; }
   .lesson-head h2 { color: white; font-size: clamp(1.65rem, 2.7vw, 2.4rem); }
+  .lesson-summary { margin: .8rem 0 0; color: #e0f2f8; line-height: 1.55; }
+  .lesson-body { padding: var(--pad); }
+  .agent-rules { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .agent-rules li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .8rem; align-items: start; }
+  .agent-rules li + li { padding-top: 1rem; border-top: 1px solid #dce8ed; }
+  .rule-number { background: #e2f6f2; color: #135e58; border-radius: .5rem; padding: .22rem .4rem; font-size: .875rem; font-weight: 750; line-height: 1.45; }
+  .agent-rules h3 { margin: 0; color: var(--navy); font-size: 1.075rem; line-height: 1.35; }
+  .agent-rules p { margin: .3rem 0 0; color: var(--muted); line-height: 1.45; }
+  .lesson-takeaway { margin: 1.25rem 0 0; border-left: 3px solid var(--teal); padding: .7rem .85rem; background: #f0fbfa; color: var(--navy); line-height: 1.45; }
   dl { margin: 0; }
-  .lesson-head dl div { margin-top: 1.4rem; }
-  .lesson-head dt { font-size: .875rem; font-weight: 600; color: #b3d8e9; }
-  .lesson-head dd { margin: .25rem 0 0; font-size: 1.05rem; line-height: 1.45; }
-  fieldset { min-inline-size: 0; margin: 1.5rem var(--pad) var(--pad); padding: 0; border: none; font-size: 1rem; }
-  legend { padding: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
-  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  label { display: flex; align-items: center; gap: .75rem; border: 1px solid #c7dce8; border-radius: .75rem; margin-top: .8rem; padding: .85rem 1rem; cursor: pointer; line-height: 1.4; transition: background .2s, border-color .2s; }
-  label::before { content: ""; flex: none; width: 1rem; height: 1rem; border: 1.5px solid #658292; border-radius: 50%; }
-  label:hover, input:checked + label { background: #f0fbfa; border-color: var(--teal); }
-  input:checked + label::before { background: var(--teal); border-color: var(--teal); box-shadow: inset 0 0 0 3px #fff; }
-  input:focus-visible + label { outline: 3px solid var(--teal); outline-offset: 3px; }
-  .feedback p { display: none; margin-top: 1rem; color: var(--muted); }
-  .feedback strong { color: var(--navy); }
-  .lesson-intro #lesson-summary:checked ~ .feedback #summary-feedback, .lesson-intro #lesson-checklist:checked ~ .feedback #checklist-feedback { display: block; }
-  @media (prefers-reduced-motion: no-preference) {
-    .feedback p { animation: reveal .3s ease-out; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(.45rem); } }
-  }
-  @media (forced-colors: active) {
-    input:checked + label::before { background: Highlight; forced-color-adjust: none; }
-  }
   .education-formats { grid-template-columns: 1fr 1.15fr; row-gap: 2.5rem; }
   .education-formats div > p:not(.eyebrow), .education-formats dd { margin: 1rem 0 0; max-width: 50ch; color: var(--muted); }
   .education-formats dl > div + div { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
@@ -163,15 +126,4 @@ const jsonLd = [
     .lesson-intro, .education-formats { grid-template-columns: 1fr; }
     .lesson-intro aside { width: min(100%, 35rem); }
   }
-  #checklist-feedback { display: none; }
-  #checklist-feedback p { display: block; }
-  .meeting-notes, .task-preview { list-style: none; padding: 0; margin: .45rem 0 0; }
-  .meeting-notes li + li { margin-top: .55rem; }
-  .task-preview li { border-bottom: 1px solid #c7dce8; padding: .55rem 0; line-height: 1.4; }
-  .task-preview span { display: block; color: var(--muted); font-size: .875rem; }
-  #create-sample-tasks { margin-top: 1rem; padding: .7rem 1rem; border: 1px solid var(--teal); border-radius: .65rem; background: #f0fbfa; color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
-  #create-sample-tasks:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-  #create-sample-tasks:disabled { cursor: default; }
-  #sample-task-note { display: block; margin-top: .45rem; color: var(--muted); }
-  #task-result:not(:empty) { margin-top: .75rem; color: var(--navy); font-weight: 600; }
 </style>
